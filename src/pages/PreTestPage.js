@@ -8,19 +8,26 @@ import { PreTestEngine } from '../modules/assessment/pretestEngine.js';
 import { createQuizCard } from '../components/QuizCard.js';
 import { showToast } from '../components/Toast.js';
 import { router } from '../app/router.js';
+import { attachPageAntiCheatGuard } from '../utils/antiCheat.js';
 
 export function createPreTestPage() {
   const container = createElement('div', { className: 'pretest-page page-container' });
+  attachPageAntiCheatGuard(container, {
+    pageContext: '/pretest',
+    pageLabel: 'Pre-Test Diagnostik Awal TCP/IP & Wireshark',
+    blockSelection: true,
+    monitorTabSwitch: true
+  });
   const engine = new PreTestEngine();
   const questions = engine.getQuestions();
 
   const header = createElement('div', {
     className: 'assessment-header card',
     children: [
-      createElement('span', { className: 'badge badge-primary', text: 'Tahap Diagnostik Awal' }),
-      createElement('h1', { text: 'Pre-Test: Pemahaman Awal IDS & Berpikir Kritis' }),
+      createElement('span', { className: 'badge badge-primary', text: 'Tahap Diagnostik Awal • SMK X TJKT 2' }),
+      createElement('h1', { text: 'Pre-Test: Pemahaman Awal TCP/IP, IPv4 & Analisis Paket Wireshark' }),
       createElement('p', {
-        text: 'Kerjakan 10 butir pertanyaan berikut secara mandiri berdasarkan pemahaman awal Anda sebelum memulai intervensi pembelajaran. Hasil pre-test digunakan sebagai baseline riset.'
+        text: 'Kerjakan 10 butir pertanyaan pilihan ganda (A–E) berikut secara mandiri. Urutan soal dan pilihan jawaban diacak secara otomatis untuk setiap akun siswa, serta perpindahan tab dicatat ke sistem guru.'
       })
     ]
   });

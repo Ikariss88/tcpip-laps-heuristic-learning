@@ -1,0 +1,95 @@
+<svg viewBox="0 0 860 620" width="860" height="620" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <rect x="0" y="0" width="860" height="620" fill="#ffffff" />
+  
+  <!-- Header Title -->
+  <rect x="20" y="15" width="820" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="430" y="41" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Tahapan Jabat Tangan Kriptografis Protokol TLS (TLS Handshake)</text>
+
+  <!-- Kolom Klien (Kiri) -->
+  <g transform="translate(60, 75)">
+    <rect x="0" y="0" width="200" height="65" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="100" y="27" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">Browser Klien</text>
+    <text x="100" y="45" font-size="11" fill="#475569" text-anchor="middle">Membuka https://...</text>
+    <text x="100" y="58" font-size="10" font-family="monospace" fill="#2563eb" text-anchor="middle">Pemeriksa Root CA</text>
+    
+    <!-- Lifeline Klien -->
+    <line x1="100" y1="65" x2="100" y2="490" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+  </g>
+
+  <!-- Kolom Server Web (Kanan) -->
+  <g transform="translate(600, 75)">
+    <rect x="0" y="0" width="200" height="65" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="100" y="27" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">Server Web HTTPS</text>
+    <text x="100" y="45" font-size="11" fill="#475569" text-anchor="middle">Port 443 (Tersertifikasi)</text>
+    <text x="100" y="58" font-size="10" font-family="monospace" fill="#2563eb" text-anchor="middle">Pemilik Private Key Server</text>
+    
+    <!-- Lifeline Server -->
+    <line x1="100" y1="65" x2="100" y2="490" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+  </g>
+
+  <!-- Arrow Markers -->
+  <defs>
+    <marker id="tls-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="tls-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- 1. Client Hello -->
+  <g transform="translate(160, 155)">
+    <line x1="0" y1="18" x2="535" y2="52" stroke="#2563eb" stroke-width="2.5" marker-end="url(#tls-blue)"/>
+    
+    <rect x="110" y="0" width="320" height="42" rx="6" fill="#f8fafc" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="270" y="18" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">1. Client Hello</text>
+    <text x="270" y="34" font-size="10" font-family="monospace" fill="#334155" text-anchor="middle">Versi TLS 1.3, Daftar Cipher Suites, Client Random</text>
+  </g>
+
+  <!-- 2. Server Hello -->
+  <g transform="translate(160, 220)">
+    <line x1="540" y1="18" x2="5" y2="52" stroke="#2563eb" stroke-width="2.5" marker-end="url(#tls-blue)"/>
+    
+    <rect x="110" y="0" width="320" height="42" rx="6" fill="#f8fafc" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="270" y="18" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">2. Server Hello</text>
+    <text x="270" y="34" font-size="10" font-family="monospace" fill="#334155" text-anchor="middle">Cipher Suite Terpilih (AES/ChaCha), Server Random</text>
+  </g>
+
+  <!-- 3. Server Certificate & Public Key -->
+  <g transform="translate(160, 285)">
+    <line x1="540" y1="18" x2="5" y2="52" stroke="#2563eb" stroke-width="2.5" marker-end="url(#tls-blue)"/>
+    
+    <rect x="100" y="0" width="340" height="42" rx="6" fill="#f8fafc" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="270" y="18" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">3. Server Certificate (Sertifikat Digital)</text>
+    <text x="270" y="34" font-size="10" font-family="monospace" fill="#334155" text-anchor="middle">Sertifikat CA Resmi, Public Key Server, Tanda Tangan CA</text>
+  </g>
+
+  <!-- 4. Key Exchange (Diffie-Hellman) -->
+  <g transform="translate(160, 350)">
+    <line x1="0" y1="18" x2="535" y2="18" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
+    
+    <rect x="90" y="-3" width="360" height="42" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="270" y="15" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">4. Pertukaran Kunci Rahasia (Diffie-Hellman Exchange)</text>
+    <text x="270" y="31" font-size="10" fill="#475569" text-anchor="middle">Kedua pihak menghitung Kunci Sesi Simetris bersama (Session Key)</text>
+  </g>
+
+  <!-- 5. Finished & Handshake Selesai -->
+  <g transform="translate(160, 415)">
+    <line x1="0" y1="18" x2="535" y2="52" stroke="#16a34a" stroke-width="2.5" marker-end="url(#tls-green)"/>
+    
+    <rect x="110" y="0" width="320" height="42" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+    <text x="270" y="18" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">5. Finished (Jabat Tangan Selesai)</text>
+    <text x="270" y="34" font-size="10" font-family="monospace" fill="#166534" text-anchor="middle">Verifikasi integritas pesan: Enkripsi Simetris Aktif!</text>
+  </g>
+
+  <!-- Status Bar Enkripsi Aktif (Bawah) -->
+  <g transform="translate(40, 520)">
+    <rect x="0" y="0" width="780" height="78" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <rect x="15" y="16" width="46" height="46" rx="6" fill="#16a34a"/>
+    <text x="38" y="45" font-size="22" fill="#ffffff" font-weight="bold" text-anchor="middle">🔒</text>
+    
+    <text x="75" y="34" font-size="13" font-weight="700" fill="#14532d">Saluran Terenkripsi HTTPS Aktif Penuh (Data Aman dari Sadapan)</text>
+    <text x="75" y="52" font-size="11" fill="#166534">Seluruh data HTTP (GET, POST, Kata Sandi, Cookie) selanjutnya dienkripsi simetris menggunakan Session Key bersama.</text>
+    <text x="75" y="68" font-size="10" fill="#475569">Jika ada peretas di Wi-Fi publik menyadap kabel, mereka hanya melihat aliran byte sandi yang mustahil didekripsi.</text>
+  </g>
+</svg>

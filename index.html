@@ -1,17 +1,23 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IDS Learning Lab — Platform Investigasi Keamanan Jaringan Berbasis LAPS-Heuristik</title>
-  <meta name="description" content="Media Pembelajaran Interaktif Intrusion Detection System (IDS) Berbasis LAPS-Heuristik untuk Meningkatkan Kemampuan Berpikir Kritis Siswa SMK TJKT.">
-  <meta name="theme-color" content="#1c061e">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>TCP/IP Learning Lab</title>
+  <meta name="description" content="Media Pembelajaran Interaktif Prinsip Dasar TCP/IP dan Internet Protocol (IP) Berbasis LAPS-Heuristik untuk Siswa Kelas X.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
   <link rel="alternate icon" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/brand/logo-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('ids_lab_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
   <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 

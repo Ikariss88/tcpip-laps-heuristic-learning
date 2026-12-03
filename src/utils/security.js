@@ -27,12 +27,12 @@ export function verifyFlag(input) {
   if (clean === expected) {
     return {
       valid: true,
-      message: 'FLAG ACCEPTED — Verifikasi pola serangan berhasil dikonfirmasi!'
+      message: 'FLAG ACCEPTED: Verifikasi pola serangan berhasil dikonfirmasi!'
     };
   }
 
   return {
     valid: false,
-    message: 'FLAG NOT VALID — Cermati kembali korelasi bukti log dan pola serangan.'
+    message: 'FLAG NOT VALID: Cermati kembali korelasi bukti log dan pola serangan.'
   };
 }

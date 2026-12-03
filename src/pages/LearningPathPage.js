@@ -57,7 +57,7 @@ export function createLearningPathPage() {
 
     const mNode = renderCurriculumCard({
       stepNumber: `0${m.id}`,
-      stageLabel: `LAPS — ${m.lapsStage.toUpperCase()}`,
+      stageLabel: `LAPS: ${m.lapsStage.toUpperCase()}`,
       title: m.title,
       subTitle: m.description,
       heuristicQuestion: m.heuristicQuestion,
@@ -142,7 +142,7 @@ function renderCurriculumCard(info) {
           createElement('span', { className: 'text-caption', text: `Estimasi: ${info.estimatedTime}` }),
           createElement('button', {
             className: `btn ${info.isRecommended ? 'btn-primary' : 'btn-secondary'} btn-block`,
-            text: isDone ? 'Tinjau Materi →' : 'Lanjutkan Belajar →',
+            text: isDone ? 'Tinjau Materi' : 'Lanjutkan Belajar',
             events: {
               click: () => router.navigate(info.path)
             }

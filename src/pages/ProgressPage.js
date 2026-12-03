@@ -99,7 +99,7 @@ export function createProgressPage() {
                 }),
                 createElement('button', {
                   className: 'btn btn-primary btn-sm',
-                  text: 'Lanjutkan Lab Pembelajaran →',
+                  text: 'Lanjutkan Lab Pembelajaran',
                   events: { click: () => router.navigate('/learning-path') }
                 })
               ]

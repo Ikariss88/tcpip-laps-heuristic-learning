@@ -1,7 +1,7 @@
 /**
  * Client-Side SPA Router
  * Supports dynamic path segments (:id), popstate handling, outlet DOM mounting,
- * and data-link interception.
+ * safe redirect guards, and data-link interception.
  */
 
 class Router {
@@ -11,6 +11,7 @@ class Router {
     this.currentParams = {};
     this.onRouteChange = null;
     this.outlet = null;
+    this._navigationSeq = 0;
 
     if (typeof window !== 'undefined') {
       window.addEventListener('popstate', () => {
@@ -52,7 +53,20 @@ class Router {
     this.handleRoute(path);
   }
 
-  _renderResult(result) {
+  replace(path) {
+    if (typeof window !== 'undefined') {
+      if (window.location.pathname !== path) {
+        window.history.replaceState(null, '', path);
+      }
+    }
+    this.handleRoute(path);
+  }
+
+  _renderResult(result, seq) {
+    if (seq !== this._navigationSeq) return;
+    if (typeof document !== 'undefined') {
+      document.title = 'TCP/IP Learning Lab';
+    }
     if (this.outlet && typeof document !== 'undefined') {
       if (result instanceof Node) {
         this.outlet.replaceChildren(result);
@@ -64,6 +78,8 @@ class Router {
   }
 
   handleRoute(pathname = '/') {
+    const seq = ++this._navigationSeq;
+
     // Normalization
     const path = pathname.endsWith('/') && pathname.length > 1 ? pathname.slice(0, -1) : pathname;
 
@@ -72,14 +88,16 @@ class Router {
       this.currentRoute = path;
       this.currentParams = {};
       const handler = this.routes.get(path);
-      if (this.onRouteChange) this.onRouteChange(path, this.currentParams);
       const result = handler(this.currentParams);
-      this._renderResult(result);
+      if (seq !== this._navigationSeq) return;
+      if (this.onRouteChange) this.onRouteChange(path, this.currentParams);
+      this._renderResult(result, seq);
       return;
     }
 
     // Dynamic match (e.g. /meeting/:id or /ctf/:id)
     for (const [routePattern, handler] of this.routes.entries()) {
+      if (routePattern === '*') continue;
       const regexPattern = new RegExp('^' + routePattern.replace(/:[a-zA-Z0-9_]+/g, '([a-zA-Z0-9_-]+)') + '$');
       const match = path.match(regexPattern);
 
@@ -92,9 +110,10 @@ class Router {
 
         this.currentRoute = routePattern;
         this.currentParams = params;
-        if (this.onRouteChange) this.onRouteChange(routePattern, params);
         const result = handler({ params, ...params });
-        this._renderResult(result);
+        if (seq !== this._navigationSeq) return;
+        if (this.onRouteChange) this.onRouteChange(routePattern, params);
+        this._renderResult(result, seq);
         return;
       }
     }
@@ -103,9 +122,10 @@ class Router {
     if (this.routes.has('*')) {
       this.currentRoute = '*';
       this.currentParams = { path };
-      if (this.onRouteChange) this.onRouteChange('*', this.currentParams);
       const result = this.routes.get('*')(this.currentParams);
-      this._renderResult(result);
+      if (seq !== this._navigationSeq) return;
+      if (this.onRouteChange) this.onRouteChange('*', this.currentParams);
+      this._renderResult(result, seq);
     }
   }
 

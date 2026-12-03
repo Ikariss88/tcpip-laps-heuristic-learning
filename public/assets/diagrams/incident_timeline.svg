@@ -1,0 +1,169 @@
+<svg viewBox="0 0 880 550" width="880" height="550" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <rect x="0" y="0" width="880" height="550" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect x="20" y="15" width="840" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="440" y="41" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Investigasi Insiden: Korelasi Multi-Log &amp; Rekonstruksi Incident Timeline</text>
+
+  <!-- Arrow Definitions -->
+  <defs>
+    <marker id="arr-gray3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== BAGIAN 1: 4 SUMBER LOG ==================== -->
+  <rect x="20" y="70" width="840" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="93" font-size="12" font-weight="700" fill="#1e293b">1. Empat Lapisan Log yang Dikorelasikan dengan Sinkronisasi NTP</text>
+
+  <!-- Log 1: Firewall -->
+  <g transform="translate(36, 106)">
+    <rect x="0" y="0" width="190" height="98" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="190" height="26" rx="6" fill="#1e293b"/>
+    <text x="95" y="17" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">1. Firewall Traffic Log</text>
+    <text x="12" y="44" font-size="9.5" font-weight="700" fill="#1e3a8a">Perimeter / Gateway</text>
+    <text x="12" y="60" font-size="9" fill="#334155">Mencatat koneksi TCP/UDP,</text>
+    <text x="12" y="74" font-size="9" fill="#334155">paket ALLOW dan DENY.</text>
+    <text x="12" y="90" font-size="9" font-weight="600" fill="#2563eb">Layer 3 &amp; 4 Jaringan</text>
+  </g>
+
+  <!-- Log 2: IDS -->
+  <g transform="translate(242, 106)">
+    <rect x="0" y="0" width="190" height="98" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="190" height="26" rx="6" fill="#1e293b"/>
+    <text x="95" y="17" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">2. IDS Alert Log</text>
+    <text x="12" y="44" font-size="9.5" font-weight="700" fill="#1e3a8a">Snort / Suricata</text>
+    <text x="12" y="60" font-size="9" fill="#334155">Mencatat anomali payload,</text>
+    <text x="12" y="74" font-size="9" fill="#334155">rule terpicu, signature match.</text>
+    <text x="12" y="90" font-size="9" font-weight="600" fill="#2563eb">Layer 7 Muatan Paket</text>
+  </g>
+
+  <!-- Log 3: Web Server -->
+  <g transform="translate(448, 106)">
+    <rect x="0" y="0" width="190" height="98" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="190" height="26" rx="6" fill="#1e293b"/>
+    <text x="95" y="17" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">3. Web Access Log</text>
+    <text x="12" y="44" font-size="9.5" font-weight="700" fill="#1e3a8a">Apache / Nginx</text>
+    <text x="12" y="60" font-size="9" fill="#334155">Mencatat URI request,</text>
+    <text x="12" y="74" font-size="9" fill="#334155">HTTP status &amp; byte size.</text>
+    <text x="12" y="90" font-size="9" font-weight="600" fill="#16a34a">Bukti Keberhasilan: 200 OK</text>
+  </g>
+
+  <!-- Log 4: Host Auth -->
+  <g transform="translate(654, 106)">
+    <rect x="0" y="0" width="190" height="98" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="190" height="26" rx="6" fill="#1e293b"/>
+    <text x="95" y="17" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">4. Host Auth &amp; Syslog</text>
+    <text x="12" y="44" font-size="9.5" font-weight="700" fill="#1e3a8a">/var/log/auth.log</text>
+    <text x="12" y="60" font-size="9" fill="#334155">Mencatat sudo su, SSH login,</text>
+    <text x="12" y="74" font-size="9" fill="#334155">dan eksekusi proses sistem.</text>
+    <text x="12" y="90" font-size="9" font-weight="600" fill="#dc2626">Bukti Eskalasi Privilege</text>
+  </g>
+
+  <!-- ==================== BAGIAN 2: TIMELINE ==================== -->
+  <rect x="20" y="235" width="840" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="258" font-size="12" font-weight="700" fill="#1e293b">2. Rekonstruksi Incident Timeline Kronologis (Studi Kasus Pembobolan Server Sekolah)</text>
+
+  <!-- Horizontal Timeline Bar -->
+  <line x1="50" y1="330" x2="830" y2="330" stroke="#94a3b8" stroke-width="3"/>
+
+  <!-- Event 1: Recon -->
+  <g transform="translate(42, 275)">
+    <rect x="0" y="0" width="140" height="42" rx="6" fill="#1e293b"/>
+    <text x="70" y="17" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">10:00:15 WIB</text>
+    <text x="70" y="32" font-size="8.5" fill="#93c5fd" text-anchor="middle">Reconnaissance</text>
+    <!-- Pin -->
+    <line x1="70" y1="42" x2="70" y2="55" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="70" cy="55" r="5" fill="#2563eb"/>
+    <!-- Desc below -->
+    <text x="70" y="72" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">Port Scan Masif</text>
+    <text x="70" y="86" font-size="8.5" fill="#475569" text-anchor="middle">Firewall Log (ALLOW 80)</text>
+  </g>
+
+  <!-- Event 2: Exploit -->
+  <g transform="translate(202, 275)">
+    <rect x="0" y="0" width="140" height="42" rx="6" fill="#1e293b"/>
+    <text x="70" y="17" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">10:04:30 WIB</text>
+    <text x="70" y="32" font-size="8.5" fill="#fca5a5" text-anchor="middle">Initial Access</text>
+    <!-- Pin -->
+    <line x1="70" y1="42" x2="70" y2="55" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="70" cy="55" r="5" fill="#dc2626"/>
+    <!-- Desc below -->
+    <text x="70" y="72" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">SQL Injection /cari.php</text>
+    <text x="70" y="86" font-size="8.5" fill="#475569" text-anchor="middle">Apache 200 OK (41KB)</text>
+  </g>
+
+  <!-- Event 3: Shell -->
+  <g transform="translate(362, 275)">
+    <rect x="0" y="0" width="140" height="42" rx="6" fill="#1e293b"/>
+    <text x="70" y="17" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">10:06:12 WIB</text>
+    <text x="70" y="32" font-size="8.5" fill="#fde68a" text-anchor="middle">Persistence</text>
+    <!-- Pin -->
+    <line x1="70" y1="42" x2="70" y2="55" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="70" cy="55" r="5" fill="#d97706"/>
+    <!-- Desc below -->
+    <text x="70" y="72" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">Upload Web Shell</text>
+    <text x="70" y="86" font-size="8.5" fill="#475569" text-anchor="middle">POST /upload/cmd.php</text>
+  </g>
+
+  <!-- Event 4: PrivEsc -->
+  <g transform="translate(522, 275)">
+    <rect x="0" y="0" width="140" height="42" rx="6" fill="#1e293b"/>
+    <text x="70" y="17" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">10:08:45 WIB</text>
+    <text x="70" y="32" font-size="8.5" fill="#fca5a5" text-anchor="middle">Privilege Escalation</text>
+    <!-- Pin -->
+    <line x1="70" y1="42" x2="70" y2="55" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="70" cy="55" r="5" fill="#dc2626"/>
+    <!-- Desc below -->
+    <text x="70" y="72" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">sudo su oleh www-data</text>
+    <text x="70" y="86" font-size="8.5" fill="#475569" text-anchor="middle">/var/log/auth.log</text>
+  </g>
+
+  <!-- Event 5: Exfiltration -->
+  <g transform="translate(682, 275)">
+    <rect x="0" y="0" width="140" height="42" rx="6" fill="#1e293b"/>
+    <text x="70" y="17" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">10:12:00 WIB</text>
+    <text x="70" y="32" font-size="8.5" fill="#fca5a5" text-anchor="middle">Exfiltration</text>
+    <!-- Pin -->
+    <line x1="70" y1="42" x2="70" y2="55" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="70" cy="55" r="5" fill="#dc2626"/>
+    <!-- Desc below -->
+    <text x="70" y="72" font-size="9" font-weight="700" fill="#991b1b" text-anchor="middle">Upload File Data Nilai</text>
+    <text x="70" y="86" font-size="8.5" fill="#475569" text-anchor="middle">Firewall Log (Koneksi C2)</text>
+  </g>
+
+  <!-- ==================== BAGIAN 3: 4 FASE NIST ==================== -->
+  <rect x="20" y="440" width="840" height="95" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="40" y="462" font-size="12" font-weight="700" fill="#1e293b">3. Siklus Penanganan Insiden Keamanan Berbasis Standar NIST SP 800-61</text>
+
+  <!-- Phase 1 -->
+  <g transform="translate(36, 474)">
+    <rect x="0" y="0" width="188" height="48" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
+    <text x="94" y="20" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. Preparation</text>
+    <text x="94" y="38" font-size="9" fill="#334155" text-anchor="middle">Sensor IDS, SOP &amp; Backup Rutin</text>
+  </g>
+
+  <!-- Phase 2 -->
+  <g transform="translate(242, 474)">
+    <rect x="0" y="0" width="188" height="48" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
+    <text x="94" y="20" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">2. Detection &amp; Analysis</text>
+    <text x="94" y="38" font-size="9" fill="#334155" text-anchor="middle">Triase Alert &amp; Korelasi Multi-Log</text>
+  </g>
+
+  <!-- Phase 3 -->
+  <g transform="translate(448, 474)">
+    <rect x="0" y="0" width="190" height="48" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
+    <text x="95" y="20" font-size="10.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">3. Containment &amp; Recovery</text>
+    <text x="95" y="38" font-size="9" fill="#334155" text-anchor="middle">Isolasi Host, Patch, Restore Data</text>
+  </g>
+
+  <!-- Phase 4 -->
+  <g transform="translate(654, 474)">
+    <rect x="0" y="0" width="190" height="48" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="95" y="20" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">4. Post-Incident Activity</text>
+    <text x="95" y="38" font-size="9" fill="#15803d" text-anchor="middle">Lessons Learned &amp; Rule Tuning</text>
+  </g>
+</svg>

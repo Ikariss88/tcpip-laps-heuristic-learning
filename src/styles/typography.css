@@ -1,115 +1,172 @@
 /**
- * Typography System
- * Editorial minimalism, geometric sans (Inter), tight tracking on large headings,
- * 400 / 500 / 600 font weights.
+ * Typography System — Twingate Midnight Control Room Aesthetic
+ * Restrained, engineered typography:
+ * Large display headlines sit at light weight (300) with tight negative tracking (-0.018em to -0.007em).
+ * Subheadings, feature titles, and labels at medium (500).
+ * Paragraph body copy at regular (400) 16px with generous 1.7 line-height.
  */
 
 body, html {
   font-family: var(--font-sans);
-  color: var(--color-text);
-  line-height: 1.55;
+  color: var(--color-silver);
+  background-color: var(--color-void-black);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--color-text);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-family: var(--font-sans);
+  color: var(--color-paper-white);
+  margin-top: 0;
 }
 
+/* Display & Large Headlines: Whisper-weight (300) with tight negative tracking */
 h1 {
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4vw, var(--text-heading-lg));
+  font-weight: var(--font-weight-light);
+  line-height: var(--leading-heading-lg);
+  letter-spacing: var(--tracking-heading-lg);
 }
 
 h2 {
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
-  letter-spacing: -0.025em;
+  font-size: clamp(1.5rem, 3vw, var(--text-heading-sm));
+  font-weight: var(--font-weight-light);
+  line-height: var(--leading-heading-sm);
+  letter-spacing: var(--tracking-heading-sm);
 }
 
+/* Subheadings & Mid-tier titles: Weight 500 */
 h3 {
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-subheading);
 }
 
 h4 {
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
 p {
-  color: var(--color-text-muted);
-  line-height: 1.6;
+  color: var(--color-silver);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  margin-top: 0;
+  margin-bottom: 1rem;
 }
 
-/* Editorial Typography Classes */
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Typographic Utility Classes */
 .text-display {
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  color: var(--color-text);
+  font-size: clamp(2.5rem, 5vw, var(--text-display));
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  color: var(--color-paper-white);
 }
 
 .text-heading-lg {
-  font-size: 2rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-size: var(--text-heading-lg);
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--tracking-heading-lg);
+  line-height: var(--leading-heading-lg);
+  color: var(--color-paper-white);
 }
 
 .text-heading {
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: var(--text-heading);
+  font-weight: var(--font-weight-light);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-heading);
+  color: var(--color-paper-white);
+}
+
+.text-heading-sm {
+  font-size: var(--text-heading-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-heading-sm);
+  line-height: var(--leading-heading-sm);
+  color: var(--color-paper-white);
 }
 
 .text-subheading {
-  font-size: 1.15rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  line-height: 1.5;
-}
-
-.text-body-lg {
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-subheading);
+  line-height: var(--leading-subheading);
+  color: var(--color-silver);
 }
 
 .text-body {
-  font-size: 0.925rem;
-  line-height: 1.55;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-silver);
 }
 
 .text-body-sm {
-  font-size: 0.825rem;
-  line-height: 1.5;
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+  color: var(--color-cloud);
 }
 
 .text-caption {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-smoke);
 }
 
-.text-eyebrow {
-  font-size: 0.725rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+/* Emphasis & Accents */
+.text-violet, .text-accent {
+  color: var(--color-signal-violet) !important;
 }
 
-/* Monospace Code & Terminal */
-code, pre, .font-mono, .terminal-text {
+.text-chartreuse, .text-primary {
+  color: var(--color-live-wire) !important;
+}
+
+.text-teal, .text-circuit {
+  color: var(--color-circuit-teal) !important;
+}
+
+.text-white {
+  color: var(--color-paper-white) !important;
+}
+
+.text-muted {
+  color: var(--color-cloud) !important;
+}
+
+strong, b {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-paper-white);
+}
+
+/* Monospace & Code */
+code, pre, .font-mono {
   font-family: var(--font-mono);
 }
 
-.text-muted { color: var(--color-text-muted); }
-.text-primary { color: var(--color-text); }
-.text-accent { color: var(--color-accent); }
-.text-success { color: var(--color-success); }
-.text-warning { color: var(--color-warning); }
-.text-danger { color: var(--color-danger); }
-.text-info { color: var(--color-info); }
+code {
+  font-size: 13px;
+  background-color: var(--color-carbon);
+  color: var(--color-circuit-teal);
+  padding: 0.15em 0.45em;
+  border-radius: var(--radius-inputs);
+  border: 1px solid var(--color-ash);
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  color: inherit;
+}

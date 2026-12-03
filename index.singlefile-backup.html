@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IDS LAB — Media Pembelajaran LAPS-Heuristik Keamanan Jaringan SMK</title>
-  <meta name="description" content="Media Pembelajaran Interaktif Intrusion Detection System (IDS) Berbasis LAPS-Heuristik untuk Meningkatkan Kemampuan Berpikir Kritis Siswa Kelas XI TJKT.">
+  <meta name="description"
+    content="Media Pembelajaran Interaktif Intrusion Detection System (IDS) Berbasis LAPS-Heuristik untuk Meningkatkan Kemampuan Berpikir Kritis Siswa Kelas XI TJKT.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -24,7 +28,7 @@
       --surface-hover: #EDF2F7;
       --border: #CBD5E1;
       --border-subtle: #E2E8F0;
-      
+
       --text-primary: #172033;
       --text-secondary: #475569;
       --text-muted: #64748B;
@@ -34,7 +38,7 @@
       --primary-hover: #172554;
       --primary-light: #EFF6FF;
       --primary-border: #93C5FD;
-      
+
       --accent: #0284C7;
       --accent-light: #E0F2FE;
 
@@ -76,10 +80,10 @@
       --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
       --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
       --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
-      
+
       --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
       --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-      
+
       --max-width: 1260px;
       --header-height: 68px;
     }
@@ -183,22 +187,28 @@
     body.presentation-mode {
       font-size: 18px;
     }
+
     body.presentation-mode .container {
       max-width: 1400px;
     }
+
     body.presentation-mode .heuristic-title {
       font-size: 2.25rem;
     }
+
     body.presentation-mode .terminal-body {
       font-size: 1.05rem;
       line-height: 1.8;
     }
+
     body.presentation-mode .meeting-sidebar {
       display: none;
     }
 
     /* Base Reset */
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -223,7 +233,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
@@ -234,11 +247,15 @@
       color: var(--accent);
       text-decoration: none;
     }
+
     a:hover {
       text-decoration: underline;
     }
 
-    button, input, select, textarea {
+    button,
+    input,
+    select,
+    textarea {
       font: inherit;
       color: inherit;
     }
@@ -251,7 +268,11 @@
       transition: all var(--transition-fast);
     }
 
-    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
@@ -336,10 +357,12 @@
       align-items: center;
       gap: 0.4rem;
     }
+
     .nav-btn:hover {
       background-color: var(--surface-hover);
       color: var(--text-primary);
     }
+
     .nav-btn.active {
       background-color: var(--primary-light);
       color: var(--primary);
@@ -359,11 +382,13 @@
       gap: 0.2rem;
       min-width: 130px;
     }
+
     .header-progress-label {
       font-size: 0.725rem;
       font-weight: 700;
       color: var(--text-secondary);
     }
+
     .header-progress-track {
       width: 100%;
       height: 6px;
@@ -371,6 +396,7 @@
       border-radius: var(--radius-full);
       overflow: hidden;
     }
+
     .header-progress-bar {
       height: 100%;
       background: linear-gradient(90deg, var(--primary), var(--accent));
@@ -391,6 +417,7 @@
       font-weight: 600;
       color: var(--text-primary);
     }
+
     .student-badge-avatar {
       width: 20px;
       height: 20px;
@@ -416,6 +443,7 @@
       color: var(--text-secondary);
       font-size: 0.95rem;
     }
+
     .icon-btn:hover {
       background-color: var(--surface-hover);
       color: var(--text-primary);
@@ -436,11 +464,13 @@
       transition: all var(--transition-fast);
       text-decoration: none !important;
     }
+
     .btn-sm {
       padding: 0.4rem 0.8rem;
       font-size: 0.8rem;
       border-radius: var(--radius-sm);
     }
+
     .btn-lg {
       padding: 0.85rem 1.75rem;
       font-size: 1rem;
@@ -452,10 +482,12 @@
       color: #FFFFFF;
       border: 1px solid var(--primary);
     }
+
     .btn-primary:hover:not(:disabled) {
       background-color: var(--primary-hover);
       transform: translateY(-1px);
     }
+
     .btn-primary:disabled {
       opacity: 0.5;
       cursor: not-allowed;
@@ -466,6 +498,7 @@
       color: var(--text-primary);
       border: 1px solid var(--border);
     }
+
     .btn-secondary:hover:not(:disabled) {
       background-color: var(--surface-hover);
       border-color: var(--text-muted);
@@ -476,6 +509,7 @@
       color: #FFFFFF;
       border: 1px solid var(--accent);
     }
+
     .btn-accent:hover:not(:disabled) {
       opacity: 0.9;
     }
@@ -485,6 +519,7 @@
       color: #FFF;
       border: 1px solid var(--danger);
     }
+
     .btn-success {
       background-color: var(--success);
       color: #FFF;
@@ -502,13 +537,48 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
-    .badge-primary { background-color: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
-    .badge-accent { background-color: var(--accent-light); color: var(--accent); border: 1px solid var(--accent); }
-    .badge-success { background-color: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
-    .badge-warning { background-color: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
-    .badge-danger { background-color: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
-    .badge-info { background-color: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
-    .badge-neutral { background-color: var(--surface-hover); color: var(--text-secondary); border: 1px solid var(--border); }
+
+    .badge-primary {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-accent {
+      background-color: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .badge-success {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .badge-warning {
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
+    }
+
+    .badge-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .badge-info {
+      background-color: var(--info-bg);
+      color: var(--info-text);
+      border: 1px solid var(--info-border);
+    }
+
+    .badge-neutral {
+      background-color: var(--surface-hover);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
 
     /* ==========================================================================
        4. VIEW LAYOUT & CARDS
@@ -524,13 +594,21 @@
       display: none;
       animation: fadeIn var(--transition-normal);
     }
+
     .view-section.active {
       display: block;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .content-box {
@@ -541,6 +619,7 @@
       box-shadow: var(--shadow-sm);
       margin-bottom: 2rem;
     }
+
     .content-box-title {
       font-size: 1.3rem;
       font-weight: 800;
@@ -561,6 +640,7 @@
       position: relative;
       margin-bottom: 2rem;
     }
+
     .heuristic-hero::before {
       content: "";
       position: absolute;
@@ -571,10 +651,12 @@
       background: linear-gradient(180deg, var(--primary), var(--accent));
       border-radius: var(--radius-lg) 0 0 var(--radius-lg);
     }
+
     .heuristic-stage-badge {
       display: inline-block;
       margin-bottom: 0.75rem;
     }
+
     .heuristic-title {
       font-size: 1.85rem;
       font-weight: 800;
@@ -583,6 +665,7 @@
       line-height: 1.25;
       margin-bottom: 0.75rem;
     }
+
     .heuristic-subtitle {
       font-size: 1rem;
       color: var(--text-secondary);
@@ -598,6 +681,7 @@
       padding: 1.25rem 1.5rem;
       margin-bottom: 2rem;
     }
+
     .objectives-title {
       font-size: 0.85rem;
       font-weight: 800;
@@ -609,6 +693,7 @@
       align-items: center;
       gap: 0.4rem;
     }
+
     .objectives-list {
       list-style: none;
       padding-left: 0;
@@ -618,11 +703,13 @@
       font-size: 0.875rem;
       color: var(--text-primary);
     }
+
     .objectives-list li {
       display: flex;
       align-items: flex-start;
       gap: 0.5rem;
     }
+
     .objectives-list li::before {
       content: "✓";
       color: var(--info-text);
@@ -643,6 +730,7 @@
       font-weight: 600;
       color: var(--text-secondary);
     }
+
     .thinking-pill-dot {
       width: 8px;
       height: 8px;
@@ -657,6 +745,7 @@
       margin-top: 1.5rem;
       align-items: flex-start;
     }
+
     .meeting-sidebar {
       width: 260px;
       flex-shrink: 0;
@@ -668,11 +757,13 @@
       padding: 1.25rem;
       box-shadow: var(--shadow-sm);
     }
+
     .sidebar-header {
       margin-bottom: 1rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border-subtle);
     }
+
     .sidebar-meeting-label {
       font-family: var(--font-mono);
       font-size: 0.75rem;
@@ -680,16 +771,19 @@
       color: var(--accent);
       text-transform: uppercase;
     }
+
     .sidebar-meeting-title {
       font-size: 1rem;
       font-weight: 800;
       color: var(--text-primary);
     }
+
     .sidebar-menu {
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
     }
+
     .sidebar-link {
       display: flex;
       align-items: center;
@@ -702,20 +796,24 @@
       transition: all var(--transition-fast);
       text-decoration: none !important;
     }
+
     .sidebar-link:hover {
       background-color: var(--surface-hover);
       color: var(--text-primary);
     }
+
     .sidebar-link.active {
       background-color: var(--primary-light);
       color: var(--primary);
       font-weight: 700;
     }
+
     .sidebar-link-num {
       font-family: var(--font-mono);
       font-size: 0.75rem;
       opacity: 0.7;
     }
+
     .meeting-main {
       flex: 1;
       min-width: 0;
@@ -726,21 +824,26 @@
       overflow-x: auto;
       margin: 1.25rem 0;
     }
+
     .comparison-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.9rem;
     }
-    .comparison-table th, .comparison-table td {
+
+    .comparison-table th,
+    .comparison-table td {
       padding: 0.85rem 1.15rem;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
+
     .comparison-table th {
       background-color: var(--surface-elevated);
       color: var(--text-primary);
       font-weight: 700;
     }
+
     .comparison-table tr:hover td {
       background-color: var(--surface-hover);
     }
@@ -755,6 +858,7 @@
       margin: 1.5rem 0;
       font-family: var(--font-mono);
     }
+
     .terminal-header {
       background-color: var(--terminal-header);
       padding: 0.6rem 1rem;
@@ -763,12 +867,36 @@
       justify-content: space-between;
       border-bottom: 1px solid var(--terminal-border);
     }
-    .terminal-dots { display: flex; gap: 0.4rem; }
-    .terminal-dot { width: 11px; height: 11px; border-radius: var(--radius-full); }
-    .dot-red { background-color: #EF4444; }
-    .dot-yellow { background-color: #F59E0B; }
-    .dot-green { background-color: #10B981; }
-    .terminal-title { font-size: 0.775rem; color: #94A3B8; font-weight: 600; }
+
+    .terminal-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .terminal-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: var(--radius-full);
+    }
+
+    .dot-red {
+      background-color: #EF4444;
+    }
+
+    .dot-yellow {
+      background-color: #F59E0B;
+    }
+
+    .dot-green {
+      background-color: #10B981;
+    }
+
+    .terminal-title {
+      font-size: 0.775rem;
+      color: #94A3B8;
+      font-weight: 600;
+    }
+
     .terminal-body {
       padding: 1.25rem;
       color: var(--terminal-text);
@@ -776,6 +904,7 @@
       line-height: 1.7;
       overflow-x: auto;
     }
+
     .log-token {
       display: inline-block;
       padding: 0.1rem 0.35rem;
@@ -784,11 +913,29 @@
       border-bottom: 2px dashed var(--accent);
       transition: all var(--transition-fast);
     }
-    .log-token:hover { background-color: rgba(56, 189, 248, 0.2); color: #FFF; }
-    .token-hl-key { color: var(--terminal-hl-key); font-weight: 600; }
-    .token-hl-val { color: var(--terminal-hl-val); }
-    .token-hl-alert { color: var(--terminal-hl-alert); font-weight: 700; }
-    .token-hl-warn { color: var(--terminal-hl-warn); }
+
+    .log-token:hover {
+      background-color: rgba(56, 189, 248, 0.2);
+      color: #FFF;
+    }
+
+    .token-hl-key {
+      color: var(--terminal-hl-key);
+      font-weight: 600;
+    }
+
+    .token-hl-val {
+      color: var(--terminal-hl-val);
+    }
+
+    .token-hl-alert {
+      color: var(--terminal-hl-alert);
+      font-weight: 700;
+    }
+
+    .token-hl-warn {
+      color: var(--terminal-hl-warn);
+    }
 
     .token-inspector-box {
       margin-top: 1rem;
@@ -799,8 +946,17 @@
       font-size: 0.85rem;
       display: none;
     }
-    .token-inspector-box.visible { display: block; }
-    .token-inspector-title { font-family: var(--font-mono); font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+
+    .token-inspector-box.visible {
+      display: block;
+    }
+
+    .token-inspector-title {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
 
     /* ==========================================================================
        5. QUESTION BANK & PEDAGOGICAL FEEDBACK
@@ -812,6 +968,7 @@
       padding: 1.5rem;
       margin-bottom: 1.75rem;
     }
+
     .question-meta-row {
       display: flex;
       justify-content: space-between;
@@ -820,6 +977,7 @@
       flex-wrap: wrap;
       gap: 0.5rem;
     }
+
     .question-context {
       font-size: 0.9rem;
       color: var(--text-secondary);
@@ -830,6 +988,7 @@
       margin-bottom: 1rem;
       line-height: 1.55;
     }
+
     .question-prompt {
       font-size: 1rem;
       font-weight: 700;
@@ -837,12 +996,14 @@
       margin-bottom: 1rem;
       line-height: 1.5;
     }
+
     .options-list {
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
       margin-bottom: 1.25rem;
     }
+
     .option-item {
       display: flex;
       align-items: flex-start;
@@ -855,26 +1016,33 @@
       transition: all var(--transition-fast);
       user-select: none;
     }
+
     .option-item:hover:not(.locked) {
       border-color: var(--accent);
       background-color: var(--surface-hover);
     }
+
     .option-item.selected {
       border-color: var(--primary);
       background-color: var(--primary-light);
     }
+
     .option-item.correct {
       border-color: var(--success);
       background-color: var(--success-bg);
       color: var(--success-text);
       font-weight: 600;
     }
+
     .option-item.incorrect {
       border-color: var(--danger);
       background-color: var(--danger-bg);
       color: var(--danger-text);
     }
-    .option-item.locked { cursor: default; }
+
+    .option-item.locked {
+      cursor: default;
+    }
 
     /* Structured Pedagogical Feedback Engine */
     .structured-feedback {
@@ -887,18 +1055,21 @@
       border-left: 5px solid transparent;
       animation: fadeIn var(--transition-fast);
     }
+
     .structured-feedback.correct {
       display: block;
       background-color: var(--success-bg);
       border-color: var(--success);
       color: var(--text-primary);
     }
+
     .structured-feedback.incorrect {
       display: block;
       background-color: var(--danger-bg);
       border-color: var(--danger);
       color: var(--text-primary);
     }
+
     .feedback-header-badge {
       display: inline-block;
       font-weight: 800;
@@ -907,12 +1078,14 @@
       text-transform: uppercase;
       margin-bottom: 0.5rem;
     }
+
     .feedback-section-title {
       font-weight: 700;
       color: var(--text-primary);
       margin-top: 0.5rem;
       font-size: 0.85rem;
     }
+
     .feedback-misconception {
       margin-top: 0.75rem;
       padding: 0.65rem 0.85rem;
@@ -922,6 +1095,7 @@
       color: var(--warning-text);
       font-size: 0.825rem;
     }
+
     .feedback-refresher {
       margin-top: 0.85rem;
       padding-top: 0.75rem;
@@ -938,12 +1112,14 @@
       padding: 1.5rem;
       margin-bottom: 1.75rem;
     }
+
     .triage-btn-group {
       display: flex;
       gap: 0.75rem;
       flex-wrap: wrap;
       margin: 1rem 0;
     }
+
     .triage-action-btn {
       flex: 1;
       min-width: 170px;
@@ -960,20 +1136,24 @@
       justify-content: center;
       gap: 0.4rem;
     }
+
     .triage-action-btn:hover:not(:disabled) {
       background-color: var(--surface-hover);
       border-color: var(--text-muted);
     }
+
     .triage-action-btn.selected-tp {
       background-color: var(--danger-bg);
       border-color: var(--danger);
       color: var(--danger-text);
     }
+
     .triage-action-btn.selected-fp {
       background-color: var(--success-bg);
       border-color: var(--success);
       color: var(--success-text);
     }
+
     .triage-action-btn.selected-nme {
       background-color: var(--info-bg);
       border-color: var(--info);
@@ -988,12 +1168,14 @@
       border: 1px dashed var(--info);
       border-radius: var(--radius-sm);
     }
+
     .evidence-buttons-row {
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
       margin: 0.75rem 0;
     }
+
     .evidence-feed-item {
       padding: 0.75rem;
       background-color: var(--surface-elevated);
@@ -1021,6 +1203,7 @@
       max-height: 380px;
       overflow-y: auto;
     }
+
     .flag-submission-box {
       background-color: var(--surface-elevated);
       border: 1px solid var(--border);
@@ -1028,12 +1211,14 @@
       padding: 1.5rem;
       margin: 1.5rem 0;
     }
+
     .flag-input-group {
       display: flex;
       gap: 0.75rem;
       margin-top: 0.75rem;
       flex-wrap: wrap;
     }
+
     .flag-input {
       flex: 1;
       min-width: 280px;
@@ -1045,6 +1230,7 @@
       color: var(--text-primary);
       font-weight: 700;
     }
+
     .reflection-textarea {
       width: 100%;
       min-height: 140px;
@@ -1058,6 +1244,7 @@
       resize: vertical;
       margin-top: 0.75rem;
     }
+
     .char-counter {
       font-size: 0.75rem;
       color: var(--text-muted);
@@ -1080,7 +1267,12 @@
       justify-content: center;
       padding: 1rem;
     }
-    .modal-backdrop.open { display: flex; animation: fadeIn var(--transition-fast); }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn var(--transition-fast);
+    }
+
     .modal-dialog {
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -1093,6 +1285,7 @@
       flex-direction: column;
       overflow: hidden;
     }
+
     .modal-header {
       padding: 1.25rem 1.5rem;
       display: flex;
@@ -1100,8 +1293,19 @@
       align-items: center;
       border-bottom: 1px solid var(--border-subtle);
     }
-    .modal-title { font-size: 1.15rem; font-weight: 800; color: var(--text-primary); }
-    .modal-close-btn { font-size: 1.25rem; color: var(--text-muted); cursor: pointer; }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .modal-close-btn {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
     .modal-body {
       padding: 1.5rem;
       font-size: 0.9rem;
@@ -1109,6 +1313,7 @@
       overflow-y: auto;
       flex: 1;
     }
+
     .modal-footer {
       padding: 1rem 1.5rem;
       border-top: 1px solid var(--border-subtle);
@@ -1129,6 +1334,7 @@
       gap: 0.5rem;
       pointer-events: none;
     }
+
     .toast {
       pointer-events: auto;
       padding: 0.85rem 1.25rem;
@@ -1147,26 +1353,68 @@
       color: var(--text-primary);
       border: 1px solid var(--border);
     }
-    .toast-success { border-left: 5px solid var(--success); }
-    .toast-warning { border-left: 5px solid var(--warning); }
-    .toast-danger { border-left: 5px solid var(--danger); }
+
+    .toast-success {
+      border-left: 5px solid var(--success);
+    }
+
+    .toast-warning {
+      border-left: 5px solid var(--warning);
+    }
+
+    .toast-danger {
+      border-left: 5px solid var(--danger);
+    }
 
     /* Responsive */
     @media (max-width: 900px) {
-      .meeting-container { flex-direction: column; }
-      .meeting-sidebar { width: 100%; position: static; }
-      .sidebar-menu { flex-direction: row; overflow-x: auto; padding-bottom: 0.5rem; }
-      .sidebar-link { white-space: nowrap; }
+      .meeting-container {
+        flex-direction: column;
+      }
+
+      .meeting-sidebar {
+        width: 100%;
+        position: static;
+      }
+
+      .sidebar-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+      }
+
+      .sidebar-link {
+        white-space: nowrap;
+      }
     }
+
     @media (max-width: 640px) {
-      .top-header { height: auto; padding: 0.6rem 0; }
-      .nav-wrapper { flex-direction: column; align-items: stretch; }
-      .nav-links { justify-content: center; overflow-x: auto; }
-      .header-actions { justify-content: space-between; }
-      .triage-action-btn { width: 100%; }
+      .top-header {
+        height: auto;
+        padding: 0.6rem 0;
+      }
+
+      .nav-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links {
+        justify-content: center;
+        overflow-x: auto;
+      }
+
+      .header-actions {
+        justify-content: space-between;
+      }
+
+      .triage-action-btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- ==========================================================================
@@ -1202,12 +1450,27 @@
           <span id="student-nav-name">Belum Masuk</span>
         </button>
 
-        <button class="icon-btn" id="btn-presentation-mode" type="button" title="Mode Guru / Proyektor" aria-label="Mode Guru">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+        <button class="icon-btn" id="btn-presentation-mode" type="button" title="Mode Guru / Proyektor"
+          aria-label="Mode Guru">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
         </button>
 
         <button class="icon-btn" id="btn-theme-toggle" type="button" title="Ganti Tema" aria-label="Ganti Tema">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
         </button>
       </div>
     </div>
@@ -1220,20 +1483,27 @@
 
     <!-- VIEW: LANDING -->
     <section id="view-landing" class="view-section active">
-      <div style="padding: 4.5rem 0 3.5rem; text-align: center; background: radial-gradient(circle at 50% 20%, var(--surface-hover) 0%, var(--bg) 75%); border-bottom: 1px solid var(--border-subtle);">
+      <div
+        style="padding: 4.5rem 0 3.5rem; text-align: center; background: radial-gradient(circle at 50% 20%, var(--surface-hover) 0%, var(--bg) 75%); border-bottom: 1px solid var(--border-subtle);">
         <div class="container">
           <span class="badge badge-primary" style="margin-bottom: 1.25rem;">INTERACTIVE CYBERSECURITY LEARNING</span>
-          <h1 style="font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; max-width: 850px; margin: 0 auto 1.25rem;">
+          <h1
+            style="font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; max-width: 850px; margin: 0 auto 1.25rem;">
             Understand the Attack.<br>
             Analyze the Evidence.<br>
             <span style="color: var(--primary);">Solve the Problem.</span>
           </h1>
-          <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto 2.25rem; line-height: 1.6;">
-            Pelajari konsep <strong>Intrusion Detection System (IDS)</strong> melalui pendekatan problem solving <strong>LAPS-Heuristik</strong> untuk mengasah kemampuan berpikir kritis Anda dalam mendeteksi dan menginvestigasi insiden keamanan jaringan.
+          <p
+            style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto 2.25rem; line-height: 1.6;">
+            Pelajari konsep <strong>Intrusion Detection System (IDS)</strong> melalui pendekatan problem solving
+            <strong>LAPS-Heuristik</strong> untuk mengasah kemampuan berpikir kritis Anda dalam mendeteksi dan
+            menginvestigasi insiden keamanan jaringan.
           </p>
           <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-            <button class="btn btn-primary btn-lg" id="btn-landing-start" type="button">Mulai Pembelajaran &rarr;</button>
-            <button class="btn btn-secondary btn-lg" id="btn-landing-pretest" type="button">Kerjakan Diagnostic Pre-Test</button>
+            <button class="btn btn-primary btn-lg" id="btn-landing-start" type="button">Mulai Pembelajaran
+              &rarr;</button>
+            <button class="btn btn-secondary btn-lg" id="btn-landing-pretest" type="button">Kerjakan Diagnostic
+              Pre-Test</button>
           </div>
         </div>
       </div>
@@ -1242,32 +1512,50 @@
     <!-- VIEW: LOGIN (IDENTITAS SISWA) -->
     <section id="view-login" class="view-section">
       <div class="container">
-        <div style="max-width: 520px; margin: 4rem auto; background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.25rem; box-shadow: var(--shadow-lg);">
+        <div
+          style="max-width: 520px; margin: 4rem auto; background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.25rem; box-shadow: var(--shadow-lg);">
           <div style="text-align: center; margin-bottom: 1.75rem;">
-            <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary);">Identitas Pembelajaran Siswa</h2>
-            <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.35rem;">Masukkan data diri Anda untuk memulai sesi belajar interaktif IDS</p>
+            <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary);">Identitas Pembelajaran Siswa
+            </h2>
+            <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.35rem;">Masukkan data diri Anda
+              untuk memulai sesi belajar interaktif IDS</p>
           </div>
 
-          <div id="existing-session-box" style="display: none; background-color: var(--primary-light); border: 1px solid var(--primary-border); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem; text-align: center;">
-            <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;" id="existing-session-text">Data tersimpan: Nama Siswa</p>
+          <div id="existing-session-box"
+            style="display: none; background-color: var(--primary-light); border: 1px solid var(--primary-border); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem; text-align: center;">
+            <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;" id="existing-session-text">Data
+              tersimpan: Nama Siswa</p>
             <div style="display: flex; gap: 0.5rem; justify-content: center;">
-              <button class="btn btn-primary btn-sm" id="btn-continue-session" type="button">Lanjutkan Pembelajaran</button>
+              <button class="btn btn-primary btn-sm" id="btn-continue-session" type="button">Lanjutkan
+                Pembelajaran</button>
               <button class="btn btn-secondary btn-sm" id="btn-switch-identity" type="button">Ganti Identitas</button>
             </div>
           </div>
 
           <form id="student-identity-form" onsubmit="return false;">
             <div style="margin-bottom: 1.25rem;">
-              <label for="input-student-name" style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.4rem;">Nama Lengkap <span style="color: var(--danger);">*</span></label>
-              <input type="text" id="input-student-name" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);" placeholder="Contoh: Muhammad Rizki" required>
+              <label for="input-student-name"
+                style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.4rem;">Nama Lengkap <span
+                  style="color: var(--danger);">*</span></label>
+              <input type="text" id="input-student-name"
+                style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);"
+                placeholder="Contoh: Muhammad Rizki" required>
             </div>
             <div style="margin-bottom: 1.25rem;">
-              <label for="input-student-class" style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.4rem;">Kelas <span style="color: var(--danger);">*</span></label>
-              <input type="text" id="input-student-class" value="XI TJKT 1" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);" required>
+              <label for="input-student-class"
+                style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.4rem;">Kelas <span
+                  style="color: var(--danger);">*</span></label>
+              <input type="text" id="input-student-class" value="XI TJKT 1"
+                style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);"
+                required>
             </div>
             <div style="margin-bottom: 1.25rem;">
-              <label for="input-student-number" style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.4rem;">Nomor Absen <span style="color: var(--danger);">*</span></label>
-              <input type="number" id="input-student-number" min="1" max="50" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);" placeholder="Contoh: 18" required>
+              <label for="input-student-number"
+                style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.4rem;">Nomor Absen <span
+                  style="color: var(--danger);">*</span></label>
+              <input type="number" id="input-student-number" min="1" max="50"
+                style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);"
+                placeholder="Contoh: 18" required>
             </div>
             <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Masuk ke Pembelajaran</button>
           </form>
@@ -1278,46 +1566,70 @@
     <!-- VIEW: DASHBOARD -->
     <section id="view-dashboard" class="view-section">
       <div class="container">
-        <div style="padding: 2rem 0 1.5rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.25rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 2rem;">
+        <div
+          style="padding: 2rem 0 1.5rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.25rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 2rem;">
           <div>
             <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary);">IDS LAB Dashboard</h1>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">Selamat datang, <strong id="dash-student-name">Siswa</strong> (<span id="dash-student-class">XI TJKT</span>). Pantau aktivitas belajar dan riset Anda.</p>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Selamat datang, <strong
+                id="dash-student-name">Siswa</strong> (<span id="dash-student-class">XI TJKT</span>). Pantau aktivitas
+              belajar dan riset Anda.</p>
           </div>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <button class="btn btn-secondary btn-sm" id="btn-dash-export-record" type="button" onclick="app.openModal('modal-summary')">Rekap Aktivitas</button>
-            <button class="btn btn-secondary btn-sm" id="btn-dash-reset-record" type="button" onclick="app.openModal('modal-reset')">Reset Progress</button>
+            <button class="btn btn-secondary btn-sm" id="btn-dash-export-record" type="button"
+              onclick="app.openModal('modal-summary')">Rekap Aktivitas</button>
+            <button class="btn btn-secondary btn-sm" id="btn-dash-reset-record" type="button"
+              onclick="app.openModal('modal-reset')">Reset Progress</button>
           </div>
         </div>
 
         <!-- 4 Stats Cards -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;">
-          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
-            <div style="font-size: 0.775rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Progress Pertemuan</div>
-            <div style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary);" id="stat-progress-val">0 / 4</div>
-            <div style="font-size: 0.75rem; color: var(--text-secondary);" id="stat-progress-sub">0% kurikulum selesai</div>
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;">
+          <div
+            style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="font-size: 0.775rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+              Progress Pertemuan</div>
+            <div style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary);" id="stat-progress-val">0 / 4
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);" id="stat-progress-sub">0% kurikulum selesai
+            </div>
           </div>
-          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
-            <div style="font-size: 0.775rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Aktivitas Evaluatif</div>
-            <div style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary);" id="stat-completed-activities">0 / 31</div>
+          <div
+            style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="font-size: 0.775rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+              Aktivitas Evaluatif</div>
+            <div style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary);"
+              id="stat-completed-activities">0 / 31</div>
             <div style="font-size: 0.75rem; color: var(--text-secondary);">Log, Quiz, Triage, Case</div>
           </div>
-          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
-            <div style="font-size: 0.775rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Diagnostic Pre-Test</div>
-            <div style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary);" id="stat-pretest-score">-</div>
-            <div style="font-size: 0.75rem; color: var(--text-secondary);" id="stat-pretest-sub">10 Soal Diagnostik</div>
+          <div
+            style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="font-size: 0.775rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+              Diagnostic Pre-Test</div>
+            <div style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary);" id="stat-pretest-score">-
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);" id="stat-pretest-sub">10 Soal Diagnostik
+            </div>
           </div>
-          <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
-            <div style="font-size: 0.775rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Final Post-Test</div>
-            <div style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary);" id="stat-posttest-score">-</div>
-            <div style="font-size: 0.75rem; color: var(--text-secondary);" id="stat-posttest-sub">12 Soal Evaluasi Akhir</div>
+          <div
+            style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="font-size: 0.775rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+              Final Post-Test</div>
+            <div style="font-size: 1.75rem; font-weight: 800; color: var(--text-primary);" id="stat-posttest-score">-
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);" id="stat-posttest-sub">12 Soal Evaluasi Akhir
+            </div>
           </div>
         </div>
 
         <!-- 4 Meeting Cards -->
-        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">Alur Belajar Berbasis LAPS-Heuristik</h2>
-        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Navigasi terbuka. Anda bebas memilih pertemuan atau meninjau kembali aktivitas yang telah dikerjakan.</p>
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">Alur
+          Belajar Berbasis LAPS-Heuristik</h2>
+        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Navigasi terbuka. Anda
+          bebas memilih pertemuan atau meninjau kembali aktivitas yang telah dikerjakan.</p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
           <!-- Card M1 -->
           <div class="content-box" style="margin-bottom: 0; cursor: pointer;" onclick="app.navigateTo('meeting-1')">
             <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
@@ -1325,8 +1637,11 @@
               <span class="badge badge-neutral" id="status-badge-m1">NOT STARTED</span>
             </div>
             <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.35rem;">Pertemuan 01</h3>
-            <div style="font-size: 0.95rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); margin-bottom: 0.75rem;">"Apa masalahnya?"</div>
-            <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 1rem;">Memahami IDS, NIDS vs HIDS, Log Inspector interaktif, 4 Soal Penalaran, dan Kasus Misleading Evidence (8 aktivitas).</p>
+            <div
+              style="font-size: 0.95rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); margin-bottom: 0.75rem;">
+              "Apa masalahnya?"</div>
+            <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 1rem;">Memahami IDS, NIDS vs
+              HIDS, Log Inspector interaktif, 4 Soal Penalaran, dan Kasus Misleading Evidence (8 aktivitas).</p>
             <button class="btn btn-secondary btn-sm" style="width: 100%;">Masuk Pertemuan 1 &rarr;</button>
           </div>
 
@@ -1337,8 +1652,12 @@
               <span class="badge badge-neutral" id="status-badge-m2">NOT STARTED</span>
             </div>
             <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.35rem;">Pertemuan 02</h3>
-            <div style="font-size: 0.95rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); margin-bottom: 0.75rem;">"Adakah alternatif pemecahan?"</div>
-            <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 1rem;">Signature vs Anomaly Detection, 4 Soal Trade-Off (Coverage vs False Positives vs Workload), dan Kasus Pemilihan Strategi (8 aktivitas).</p>
+            <div
+              style="font-size: 0.95rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); margin-bottom: 0.75rem;">
+              "Adakah alternatif pemecahan?"</div>
+            <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 1rem;">Signature vs Anomaly
+              Detection, 4 Soal Trade-Off (Coverage vs False Positives vs Workload), dan Kasus Pemilihan Strategi (8
+              aktivitas).</p>
             <button class="btn btn-secondary btn-sm" style="width: 100%;">Masuk Pertemuan 2 &rarr;</button>
           </div>
 
@@ -1349,8 +1668,12 @@
               <span class="badge badge-neutral" id="status-badge-m3">NOT STARTED</span>
             </div>
             <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.35rem;">Pertemuan 03</h3>
-            <div style="font-size: 0.95rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); margin-bottom: 0.75rem;">"Bagaimana mengerjakannya?"</div>
-            <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 1rem;">SOC Alert Triage Dashboard dengan opsi "Need More Evidence", Unlocking Context (Baseline, Syslog), dan Analisis Komparatif (8 aktivitas).</p>
+            <div
+              style="font-size: 0.95rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); margin-bottom: 0.75rem;">
+              "Bagaimana mengerjakannya?"</div>
+            <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 1rem;">SOC Alert Triage
+              Dashboard dengan opsi "Need More Evidence", Unlocking Context (Baseline, Syslog), dan Analisis Komparatif
+              (8 aktivitas).</p>
             <button class="btn btn-secondary btn-sm" style="width: 100%;">Masuk Pertemuan 3 &rarr;</button>
           </div>
 
@@ -1361,8 +1684,12 @@
               <span class="badge badge-neutral" id="status-badge-m4">NOT STARTED</span>
             </div>
             <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 0.35rem;">Pertemuan 04</h3>
-            <div style="font-size: 0.95rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); margin-bottom: 0.75rem;">"Apakah solusi ini tepat?"</div>
-            <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 1rem;">Blue Team Multi-Stage Incident Response, 5 Validation Questions, CTF Flag Verification, dan Sintesis Refleksi Kritis (7 aktivitas).</p>
+            <div
+              style="font-size: 0.95rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.4rem 0.65rem; border-radius: var(--radius-sm); margin-bottom: 0.75rem;">
+              "Apakah solusi ini tepat?"</div>
+            <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 1rem;">Blue Team Multi-Stage
+              Incident Response, 5 Validation Questions, CTF Flag Verification, dan Sintesis Refleksi Kritis (7
+              aktivitas).</p>
             <button class="btn btn-secondary btn-sm" style="width: 100%;">Masuk Pertemuan 4 &rarr;</button>
           </div>
         </div>
@@ -1378,14 +1705,17 @@
             <span class="badge badge-info">INSTRUMEN AWAL PENELITIAN</span>
           </div>
           <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
-            Pre-test ini bertujuan mengetahui tingkat pemahaman awal Anda sebelum mempelajari materi Intrusion Detection System. Pada tes diagnostik ini, kunci jawaban dan pembahasan tidak ditampilkan setelah setiap butir soal. Jawablah secara objektif.
+            Pre-test ini bertujuan mengetahui tingkat pemahaman awal Anda sebelum mempelajari materi Intrusion Detection
+            System. Pada tes diagnostik ini, kunci jawaban dan pembahasan tidak ditampilkan setelah setiap butir soal.
+            Jawablah secara objektif.
           </p>
 
           <div id="pretest-questions-container"></div>
 
           <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
             <button class="btn btn-secondary" onclick="app.navigateTo('dashboard')">Kembali ke Dashboard</button>
-            <button class="btn btn-primary" id="btn-submit-pretest" onclick="app.submitAssessment('pretest')">Kirim Jawaban Pre-Test</button>
+            <button class="btn btn-primary" id="btn-submit-pretest" onclick="app.submitAssessment('pretest')">Kirim
+              Jawaban Pre-Test</button>
           </div>
         </div>
       </div>
@@ -1400,14 +1730,17 @@
             <span class="badge badge-success">POST-INTERVENTION ASSESSMENT</span>
           </div>
           <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
-            Post-test ini mengevaluasi kemampuan penalaran dan analisis Anda setelah menyelesaikan 4 tahapan LAPS-Heuristik pada materi IDS. Soal menggunakan konteks dan bukti insiden baru yang berbeda dari sesi latihan.
+            Post-test ini mengevaluasi kemampuan penalaran dan analisis Anda setelah menyelesaikan 4 tahapan
+            LAPS-Heuristik pada materi IDS. Soal menggunakan konteks dan bukti insiden baru yang berbeda dari sesi
+            latihan.
           </p>
 
           <div id="posttest-questions-container"></div>
 
           <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
             <button class="btn btn-secondary" onclick="app.navigateTo('dashboard')">Kembali ke Dashboard</button>
-            <button class="btn btn-success" id="btn-submit-posttest" onclick="app.submitAssessment('posttest')">Kirim Jawaban Post-Test</button>
+            <button class="btn btn-success" id="btn-submit-posttest" onclick="app.submitAssessment('posttest')">Kirim
+              Jawaban Post-Test</button>
           </div>
         </div>
       </div>
@@ -1423,14 +1756,20 @@
               <div class="sidebar-meeting-title">Memahami Masalah</div>
             </div>
             <nav class="sidebar-menu">
-              <a href="#m1-context" class="sidebar-link active"><span class="sidebar-link-num">01</span> Pertanyaan Heuristik</a>
-              <a href="#m1-objectives" class="sidebar-link"><span class="sidebar-link-num">02</span> Learning Objectives</a>
-              <a href="#m1-material" class="sidebar-link"><span class="sidebar-link-num">03</span> Materi NIDS vs HIDS</a>
-              <a href="#m1-evidence" class="sidebar-link"><span class="sidebar-link-num">04</span> Realistic Evidence</a>
-              <a href="#m1-activities" class="sidebar-link"><span class="sidebar-link-num">05</span> Bank Aktivitas (8)</a>
+              <a href="#m1-context" class="sidebar-link active"><span class="sidebar-link-num">01</span> Pertanyaan
+                Heuristik</a>
+              <a href="#m1-objectives" class="sidebar-link"><span class="sidebar-link-num">02</span> Learning
+                Objectives</a>
+              <a href="#m1-material" class="sidebar-link"><span class="sidebar-link-num">03</span> Materi NIDS vs
+                HIDS</a>
+              <a href="#m1-evidence" class="sidebar-link"><span class="sidebar-link-num">04</span> Realistic
+                Evidence</a>
+              <a href="#m1-activities" class="sidebar-link"><span class="sidebar-link-num">05</span> Bank Aktivitas
+                (8)</a>
             </nav>
             <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
-              <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="app.navigateTo('dashboard')">&larr; Kembali ke Dashboard</button>
+              <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="app.navigateTo('dashboard')">&larr;
+                Kembali ke Dashboard</button>
             </div>
           </aside>
 
@@ -1440,11 +1779,14 @@
               <span class="badge badge-primary heuristic-stage-badge">LAPS-HEURISTIK: TAHAP 1</span>
               <h1 class="heuristic-title">"Apa masalahnya?"</h1>
               <p class="heuristic-subtitle">
-                Server otentikasi sekolah mendadak lambat dan log jaringan mendeteksi serangkaian peringatan. Sebelum melakukan pemblokiran sembarangan, identifikasi bukti objektif: Apa sifat masalahnya? Siapa pelakunya? Dan pola apa yang teramati?
+                Server otentikasi sekolah mendadak lambat dan log jaringan mendeteksi serangkaian peringatan. Sebelum
+                melakukan pemblokiran sembarangan, identifikasi bukti objektif: Apa sifat masalahnya? Siapa pelakunya?
+                Dan pola apa yang teramati?
               </p>
               <div class="critical-thinking-aspect">
                 <span class="thinking-pill-dot"></span>
-                <span>Aspek Berpikir Kritis yang Dilatih: <strong>Interpretation</strong> & <strong>Analysis</strong></span>
+                <span>Aspek Berpikir Kritis yang Dilatih: <strong>Interpretation</strong> &
+                  <strong>Analysis</strong></span>
               </div>
             </div>
 
@@ -1453,9 +1795,12 @@
               <div class="objectives-title">Learning Objectives Pertemuan 1</div>
               <ul class="objectives-list">
                 <li>Siswa mampu menjelaskan definisi serta fungsi operasional Intrusion Detection System (IDS).</li>
-                <li>Siswa mampu membedakan karakteristik arsitektur Network-Based IDS (NIDS) dan Host-Based IDS (HIDS).</li>
-                <li>Siswa mampu mengidentifikasi parameter krusial pada alert IDS (SRC, DST, PORT, PROTO, SIG, SEVERITY, COUNT).</li>
-                <li>Siswa mampu menafsirkan bukti log secara kritis dan membedakan bukti esensial dari misleading evidence.</li>
+                <li>Siswa mampu membedakan karakteristik arsitektur Network-Based IDS (NIDS) dan Host-Based IDS (HIDS).
+                </li>
+                <li>Siswa mampu mengidentifikasi parameter krusial pada alert IDS (SRC, DST, PORT, PROTO, SIG, SEVERITY,
+                  COUNT).</li>
+                <li>Siswa mampu menafsirkan bukti log secara kritis dan membedakan bukti esensial dari misleading
+                  evidence.</li>
               </ul>
             </div>
 
@@ -1463,9 +1808,10 @@
             <div class="content-box" id="m1-material">
               <h2 class="content-box-title">Materi 1: Arsitektur & Komponen IDS</h2>
               <p style="margin-bottom: 1rem;">
-                <strong>Intrusion Detection System (IDS)</strong> berfungsi sebagai pengawas pasif yang memantau paket data atau log sistem guna mendeteksi pelanggaran keamanan atau anomali operasional.
+                <strong>Intrusion Detection System (IDS)</strong> berfungsi sebagai pengawas pasif yang memantau paket
+                data atau log sistem guna mendeteksi pelanggaran keamanan atau anomali operasional.
               </p>
-              
+
               <!-- Comparison Table -->
               <div class="table-responsive">
                 <table class="comparison-table">
@@ -1552,13 +1898,18 @@
               <div class="sidebar-meeting-title">Merencanakan Pemecahan</div>
             </div>
             <nav class="sidebar-menu">
-              <a href="#m2-context" class="sidebar-link active"><span class="sidebar-link-num">01</span> Pertanyaan Heuristik</a>
-              <a href="#m2-objectives" class="sidebar-link"><span class="sidebar-link-num">02</span> Learning Objectives</a>
-              <a href="#m2-material" class="sidebar-link"><span class="sidebar-link-num">03</span> Signature vs Anomaly</a>
-              <a href="#m2-activities" class="sidebar-link"><span class="sidebar-link-num">04</span> Bank Aktivitas (8)</a>
+              <a href="#m2-context" class="sidebar-link active"><span class="sidebar-link-num">01</span> Pertanyaan
+                Heuristik</a>
+              <a href="#m2-objectives" class="sidebar-link"><span class="sidebar-link-num">02</span> Learning
+                Objectives</a>
+              <a href="#m2-material" class="sidebar-link"><span class="sidebar-link-num">03</span> Signature vs
+                Anomaly</a>
+              <a href="#m2-activities" class="sidebar-link"><span class="sidebar-link-num">04</span> Bank Aktivitas
+                (8)</a>
             </nav>
             <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
-              <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="app.navigateTo('dashboard')">&larr; Kembali ke Dashboard</button>
+              <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="app.navigateTo('dashboard')">&larr;
+                Kembali ke Dashboard</button>
             </div>
           </aside>
 
@@ -1568,7 +1919,9 @@
               <span class="badge badge-primary heuristic-stage-badge">LAPS-HEURISTIK: TAHAP 2</span>
               <h1 class="heuristic-title">"Adakah alternatif pemecahan masalah?"</h1>
               <p class="heuristic-subtitle">
-                Tidak ada solusi pertahanan tunggal yang serba sempurna. Dalam merencanakan konfigurasi IDS sekolah, bandingkan trade-off antara deteksi berbasis tanda tangan (Signature-Based) dan deteksi berbasis anomali (Anomaly-Based).
+                Tidak ada solusi pertahanan tunggal yang serba sempurna. Dalam merencanakan konfigurasi IDS sekolah,
+                bandingkan trade-off antara deteksi berbasis tanda tangan (Signature-Based) dan deteksi berbasis anomali
+                (Anomaly-Based).
               </p>
               <div class="critical-thinking-aspect">
                 <span class="thinking-pill-dot"></span>
@@ -1581,7 +1934,8 @@
               <div class="objectives-title">Learning Objectives Pertemuan 2</div>
               <ul class="objectives-list">
                 <li>Siswa mampu menjelaskan prinsip operasional Signature-Based vs Anomaly-Based Detection.</li>
-                <li>Siswa mampu mengevaluasi trade-off (cakupan deteksi vs false positive vs beban kerja operasional).</li>
+                <li>Siswa mampu mengevaluasi trade-off (cakupan deteksi vs false positive vs beban kerja operasional).
+                </li>
                 <li>Siswa mampu memilih pendekatan deteksi yang relevan dengan konteks skenario serangan nyata.</li>
               </ul>
             </div>
@@ -1639,14 +1993,20 @@
               <div class="sidebar-meeting-title">Melaksanakan Rencana</div>
             </div>
             <nav class="sidebar-menu">
-              <a href="#m3-context" class="sidebar-link active"><span class="sidebar-link-num">01</span> Pertanyaan Heuristik</a>
-              <a href="#m3-objectives" class="sidebar-link"><span class="sidebar-link-num">02</span> Learning Objectives</a>
-              <a href="#m3-7-context" class="sidebar-link"><span class="sidebar-link-num">03</span> 7 Konteks Infrastruktur</a>
-              <a href="#m3-triage-dash" class="sidebar-link"><span class="sidebar-link-num">04</span> SOC Alert Triage (3)</a>
-              <a href="#m3-activities" class="sidebar-link"><span class="sidebar-link-num">05</span> Bank Aktivitas (5)</a>
+              <a href="#m3-context" class="sidebar-link active"><span class="sidebar-link-num">01</span> Pertanyaan
+                Heuristik</a>
+              <a href="#m3-objectives" class="sidebar-link"><span class="sidebar-link-num">02</span> Learning
+                Objectives</a>
+              <a href="#m3-7-context" class="sidebar-link"><span class="sidebar-link-num">03</span> 7 Konteks
+                Infrastruktur</a>
+              <a href="#m3-triage-dash" class="sidebar-link"><span class="sidebar-link-num">04</span> SOC Alert Triage
+                (3)</a>
+              <a href="#m3-activities" class="sidebar-link"><span class="sidebar-link-num">05</span> Bank Aktivitas
+                (5)</a>
             </nav>
             <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
-              <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="app.navigateTo('dashboard')">&larr; Kembali ke Dashboard</button>
+              <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="app.navigateTo('dashboard')">&larr;
+                Kembali ke Dashboard</button>
             </div>
           </aside>
 
@@ -1656,11 +2016,14 @@
               <span class="badge badge-primary heuristic-stage-badge">LAPS-HEURISTIK: TAHAP 3</span>
               <h1 class="heuristic-title">"Bagaimana sebaiknya mengerjakannya?"</h1>
               <p class="heuristic-subtitle">
-                Di pusat operasi keamanan (SOC), keputusan tidak selalu hitam-putih. Lakukan alert triage: Apakah suatu peringatan adalah True Positive, False Positive, ataukah kita membutuhkan bukti tambahan (Need More Evidence)?
+                Di pusat operasi keamanan (SOC), keputusan tidak selalu hitam-putih. Lakukan alert triage: Apakah suatu
+                peringatan adalah True Positive, False Positive, ataukah kita membutuhkan bukti tambahan (Need More
+                Evidence)?
               </p>
               <div class="critical-thinking-aspect">
                 <span class="thinking-pill-dot"></span>
-                <span>Aspek Berpikir Kritis yang Dilatih: <strong>Evaluation</strong> & <strong>Inference</strong></span>
+                <span>Aspek Berpikir Kritis yang Dilatih: <strong>Evaluation</strong> &
+                  <strong>Inference</strong></span>
               </div>
             </div>
 
@@ -1669,48 +2032,80 @@
               <div class="objectives-title">Learning Objectives Pertemuan 3</div>
               <ul class="objectives-list">
                 <li>Siswa mampu menjelaskan perbedaan esensial True Positive (TP) dan False Positive (FP).</li>
-                <li>Siswa mampu menerapkan kerangka <strong>7 Konteks Infrastruktur</strong> untuk menganalisis alert keamanan secara objektif.</li>
-                <li>Siswa mampu melakukan triase alert kontekstual dengan mempertimbangkan baseline dan jadwal operasional.</li>
-                <li>Siswa mampu mengidentifikasi kasus ambigu dan mengekstrak bukti tambahan sebelum mengambil keputusan final.</li>
+                <li>Siswa mampu menerapkan kerangka <strong>7 Konteks Infrastruktur</strong> untuk menganalisis alert
+                  keamanan secara objektif.</li>
+                <li>Siswa mampu melakukan triase alert kontekstual dengan mempertimbangkan baseline dan jadwal
+                  operasional.</li>
+                <li>Siswa mampu mengidentifikasi kasus ambigu dan mengekstrak bukti tambahan sebelum mengambil keputusan
+                  final.</li>
               </ul>
             </div>
 
             <!-- 7 CONTEXT IMPLEMENTATION FOR INFRASTRUCTURE -->
             <div class="content-box" id="m3-7-context">
               <h2 class="content-box-title">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
                 7 Dimensi Konteks Infrastruktur dalam IDS & SOC Alert Triage
               </h2>
               <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.25rem; line-height: 1.6;">
-                Sebuah alert IDS mentah (<em>raw alert</em>) hanya memuat fakta teknis dasar seperti IP dan Port. Tanpa konteks infrastruktur, seorang teknisi rawan melakukan pemblokiran keliru (False Positive) atau melewatkan serangan berbahaya. Klik ke-7 pilar konteks infrastruktur di bawah untuk mengeksplorasi dimensi analisisnya:
+                Sebuah alert IDS mentah (<em>raw alert</em>) hanya memuat fakta teknis dasar seperti IP dan Port. Tanpa
+                konteks infrastruktur, seorang teknisi rawan melakukan pemblokiran keliru (False Positive) atau
+                melewatkan serangan berbahaya. Klik ke-7 pilar konteks infrastruktur di bawah untuk mengeksplorasi
+                dimensi analisisnya:
               </p>
 
               <!-- 7 Context Pills Grid -->
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; margin-bottom: 1.25rem;" id="context-pills-bar">
-                <button class="btn btn-secondary btn-sm active" style="font-weight: 700; border-color: var(--primary); background: var(--primary-light); color: var(--primary);" id="btn-ctx-1" onclick="app.showInfrastructureContext(1)">1. Topologi & Zona</button>
-                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-2" onclick="app.showInfrastructureContext(2)">2. Peran Aset</button>
-                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-3" onclick="app.showInfrastructureContext(3)">3. Waktu Operasional</button>
-                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-4" onclick="app.showInfrastructureContext(4)">4. Identitas & User</button>
-                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-5" onclick="app.showInfrastructureContext(5)">5. Baseline Trafik</button>
-                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-6" onclick="app.showInfrastructureContext(6)">6. Port & Vuln</button>
-                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-7" onclick="app.showInfrastructureContext(7)">7. Threat Intel</button>
+              <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; margin-bottom: 1.25rem;"
+                id="context-pills-bar">
+                <button class="btn btn-secondary btn-sm active"
+                  style="font-weight: 700; border-color: var(--primary); background: var(--primary-light); color: var(--primary);"
+                  id="btn-ctx-1" onclick="app.showInfrastructureContext(1)">1. Topologi & Zona</button>
+                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-2"
+                  onclick="app.showInfrastructureContext(2)">2. Peran Aset</button>
+                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-3"
+                  onclick="app.showInfrastructureContext(3)">3. Waktu Operasional</button>
+                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-4"
+                  onclick="app.showInfrastructureContext(4)">4. Identitas & User</button>
+                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-5"
+                  onclick="app.showInfrastructureContext(5)">5. Baseline Trafik</button>
+                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-6"
+                  onclick="app.showInfrastructureContext(6)">6. Port & Vuln</button>
+                <button class="btn btn-secondary btn-sm" style="font-weight: 700;" id="btn-ctx-7"
+                  onclick="app.showInfrastructureContext(7)">7. Threat Intel</button>
               </div>
 
               <!-- Dynamic Context Detail Card -->
-              <div id="context-detail-display" style="background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; animation: fadeIn var(--transition-fast);">
+              <div id="context-detail-display"
+                style="background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; animation: fadeIn var(--transition-fast);">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                   <span class="badge badge-primary" id="ctx-badge-num">KONTEKS 1 DARI 7</span>
-                  <span style="font-size: 0.775rem; color: var(--text-muted);" id="ctx-academic-ref">SANS NSM & NIST SP 800-94 Framework</span>
+                  <span style="font-size: 0.775rem; color: var(--text-muted);" id="ctx-academic-ref">SANS NSM & NIST SP
+                    800-94 Framework</span>
                 </div>
-                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;" id="ctx-title">Network Topology & Zone Context (Topologi & Zona Jaringan)</h3>
-                <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;" id="ctx-desc">
-                  Menganalisis posisi segmen IP, VLAN, dan lokasi sensor NIDS (Perimeter, DMZ, Server Farm, atau Lab Komputer Siswa). Menentukan apakah lalu lintas bersifat eksternal melintasi internet atau pergerakan lateral (lateral movement) di dalam jaringan lokal.
+                <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;"
+                  id="ctx-title">Network Topology & Zone Context (Topologi & Zona Jaringan)</h3>
+                <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;"
+                  id="ctx-desc">
+                  Menganalisis posisi segmen IP, VLAN, dan lokasi sensor NIDS (Perimeter, DMZ, Server Farm, atau Lab
+                  Komputer Siswa). Menentukan apakah lalu lintas bersifat eksternal melintasi internet atau pergerakan
+                  lateral (lateral movement) di dalam jaringan lokal.
                 </p>
-                <div style="background: var(--surface); padding: 0.75rem 1rem; border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.825rem; margin-bottom: 0.5rem;" id="ctx-question">
-                  <strong>Pertanyaan Heuristik Analis:</strong> "Dari zona jaringan mana paket ini berasal dan ke mana tujuannya? Apakah ada pelanggaran kebijakan isolasi antar-subnet?"
+                <div
+                  style="background: var(--surface); padding: 0.75rem 1rem; border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.825rem; margin-bottom: 0.5rem;"
+                  id="ctx-question">
+                  <strong>Pertanyaan Heuristik Analis:</strong> "Dari zona jaringan mana paket ini berasal dan ke mana
+                  tujuannya? Apakah ada pelanggaran kebijakan isolasi antar-subnet?"
                 </div>
                 <div style="font-size: 0.825rem; color: var(--text-primary);" id="ctx-case">
-                  <strong>Contoh Kasus Infrastruktur SMK:</strong> Paket dari subnet Lab Siswa (192.168.1.0/24) yang mencoba koneksi langsung ke subnet Server Nilai (192.168.10.0/24) tanpa melewati firewall routing merupakan indikasi lateral movement mencurigakan.
+                  <strong>Contoh Kasus Infrastruktur SMK:</strong> Paket dari subnet Lab Siswa (192.168.1.0/24) yang
+                  mencoba koneksi langsung ke subnet Server Nilai (192.168.10.0/24) tanpa melewati firewall routing
+                  merupakan indikasi lateral movement mencurigakan.
                 </div>
               </div>
             </div>
@@ -1719,7 +2114,8 @@
             <div class="content-box" id="m3-triage-dash">
               <h2 class="content-box-title">SOC Alert Triage Dashboard (3 Kasus Realistis)</h2>
               <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
-                Tentukan klasifikasi untuk masing-masing peringatan di bawah. Pada kasus ambigu, Anda dapat meminta bukti tambahan sebelum memutuskan:
+                Tentukan klasifikasi untuk masing-masing peringatan di bawah. Pada kasus ambigu, Anda dapat meminta
+                bukti tambahan sebelum memutuskan:
               </p>
 
               <!-- Alert 1 -->
@@ -1728,15 +2124,19 @@
                   <span class="badge badge-danger">ALERT #001 — CRITICAL</span>
                   <span style="font-size: 0.8rem; color: var(--text-muted);">TIME=10:12 WIB</span>
                 </div>
-                <div style="background: var(--terminal-bg); padding: 0.85rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.825rem; color: var(--terminal-text); margin-bottom: 0.75rem;">
+                <div
+                  style="background: var(--terminal-bg); padding: 0.85rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.825rem; color: var(--terminal-text); margin-bottom: 0.75rem;">
                   SRC=10.10.10.23 &rarr; DST=10.10.10.5:22<br>
                   FAILED_LOGIN=83 attempts | DURATION=2 minutes | USERNAMES=root,admin,test<br>
                   CONTEXT=Tidak ada jadwal maintenance pada jam operasional KBM.
                 </div>
                 <div class="triage-btn-group">
-                  <button class="triage-action-btn" id="btn-t1-tp" onclick="app.handleTriage(1, 'TP')">TRUE POSITIVE</button>
-                  <button class="triage-action-btn" id="btn-t1-fp" onclick="app.handleTriage(1, 'FP')">FALSE POSITIVE</button>
-                  <button class="triage-action-btn" id="btn-t1-nme" onclick="app.handleTriage(1, 'NME')">NEED MORE EVIDENCE</button>
+                  <button class="triage-action-btn" id="btn-t1-tp" onclick="app.handleTriage(1, 'TP')">TRUE
+                    POSITIVE</button>
+                  <button class="triage-action-btn" id="btn-t1-fp" onclick="app.handleTriage(1, 'FP')">FALSE
+                    POSITIVE</button>
+                  <button class="triage-action-btn" id="btn-t1-nme" onclick="app.handleTriage(1, 'NME')">NEED MORE
+                    EVIDENCE</button>
                 </div>
                 <div id="triage-feedback-1" class="structured-feedback"></div>
               </div>
@@ -1747,15 +2147,19 @@
                   <span class="badge badge-warning">ALERT #002 — TRAFFIC SPIKE</span>
                   <span style="font-size: 0.8rem; color: var(--text-muted);">TIME=07:00 WIB</span>
                 </div>
-                <div style="background: var(--terminal-bg); padding: 0.85rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.825rem; color: var(--terminal-text); margin-bottom: 0.75rem;">
+                <div
+                  style="background: var(--terminal-bg); padding: 0.85rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.825rem; color: var(--terminal-text); margin-bottom: 0.75rem;">
                   SOURCE=10.10.20.0/24 (Subnet Access Point Siswa & Guru) | TRAFFIC_VOLUME=1.8 GB<br>
                   PACKET_TYPE=Standard HTTPS/DHCP/DNS | ANOMALY=Volume melebihi baseline malam hari 1200%<br>
                   CONTEXT=Pukul 07:00 merupakan jam gerbang sekolah dibuka dan 500 siswa serentak terhubung Wi-Fi.
                 </div>
                 <div class="triage-btn-group">
-                  <button class="triage-action-btn" id="btn-t2-tp" onclick="app.handleTriage(2, 'TP')">TRUE POSITIVE</button>
-                  <button class="triage-action-btn" id="btn-t2-fp" onclick="app.handleTriage(2, 'FP')">FALSE POSITIVE</button>
-                  <button class="triage-action-btn" id="btn-t2-nme" onclick="app.handleTriage(2, 'NME')">NEED MORE EVIDENCE</button>
+                  <button class="triage-action-btn" id="btn-t2-tp" onclick="app.handleTriage(2, 'TP')">TRUE
+                    POSITIVE</button>
+                  <button class="triage-action-btn" id="btn-t2-fp" onclick="app.handleTriage(2, 'FP')">FALSE
+                    POSITIVE</button>
+                  <button class="triage-action-btn" id="btn-t2-nme" onclick="app.handleTriage(2, 'NME')">NEED MORE
+                    EVIDENCE</button>
                 </div>
                 <div id="triage-feedback-2" class="structured-feedback"></div>
               </div>
@@ -1766,26 +2170,34 @@
                   <span class="badge badge-info">ALERT #003 — PORT SCANNING DETECTED</span>
                   <span style="font-size: 0.8rem; color: var(--text-muted);">TIME=14:30 WIB</span>
                 </div>
-                <div style="background: var(--terminal-bg); padding: 0.85rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.825rem; color: var(--terminal-text); margin-bottom: 0.75rem;">
+                <div
+                  style="background: var(--terminal-bg); padding: 0.85rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.825rem; color: var(--terminal-text); margin-bottom: 0.75rem;">
                   SIG="Nmap SYN Scan Detected" | SRC=10.10.10.44 &rarr; TARGETS=5 internal servers<br>
                   PORTS_SCANNED=12 ports (21, 22, 80, 443, 3389, etc.)<br>
                   IDENTITY_TAG=Workstation Administrator Jaringan Utama
                 </div>
 
                 <div class="evidence-unlock-panel">
-                  <div style="font-weight: 700; font-size: 0.85rem; color: var(--info-text); margin-bottom: 0.35rem;">Investigasi Bukti Tambahan (SOC Context Drill-Down):</div>
+                  <div style="font-weight: 700; font-size: 0.85rem; color: var(--info-text); margin-bottom: 0.35rem;">
+                    Investigasi Bukti Tambahan (SOC Context Drill-Down):</div>
                   <div class="evidence-buttons-row">
-                    <button class="btn btn-secondary btn-sm" onclick="app.unlockEvidence('endpoint')">Buka Konteks Endpoint</button>
-                    <button class="btn btn-secondary btn-sm" onclick="app.unlockEvidence('auth')">Buka Syslog Otentikasi</button>
-                    <button class="btn btn-secondary btn-sm" onclick="app.unlockEvidence('baseline')">Buka Tiket Perubahan IT</button>
+                    <button class="btn btn-secondary btn-sm" onclick="app.unlockEvidence('endpoint')">Buka Konteks
+                      Endpoint</button>
+                    <button class="btn btn-secondary btn-sm" onclick="app.unlockEvidence('auth')">Buka Syslog
+                      Otentikasi</button>
+                    <button class="btn btn-secondary btn-sm" onclick="app.unlockEvidence('baseline')">Buka Tiket
+                      Perubahan IT</button>
                   </div>
                   <div id="unlocked-evidence-stream"></div>
                 </div>
 
                 <div class="triage-btn-group" style="margin-top: 1rem;">
-                  <button class="triage-action-btn" id="btn-t3-tp" onclick="app.handleTriage(3, 'TP')">TRUE POSITIVE</button>
-                  <button class="triage-action-btn" id="btn-t3-fp" onclick="app.handleTriage(3, 'FP')">FALSE POSITIVE (Sah)</button>
-                  <button class="triage-action-btn" id="btn-t3-nme" onclick="app.handleTriage(3, 'NME')">NEED MORE EVIDENCE</button>
+                  <button class="triage-action-btn" id="btn-t3-tp" onclick="app.handleTriage(3, 'TP')">TRUE
+                    POSITIVE</button>
+                  <button class="triage-action-btn" id="btn-t3-fp" onclick="app.handleTriage(3, 'FP')">FALSE POSITIVE
+                    (Sah)</button>
+                  <button class="triage-action-btn" id="btn-t3-nme" onclick="app.handleTriage(3, 'NME')">NEED MORE
+                    EVIDENCE</button>
                 </div>
                 <div id="triage-feedback-3" class="structured-feedback"></div>
               </div>
@@ -1811,14 +2223,18 @@
               <div class="sidebar-meeting-title">Meninjau Kembali</div>
             </div>
             <nav class="sidebar-menu">
-              <a href="#m4-context" class="sidebar-link active"><span class="sidebar-link-num">01</span> Pertanyaan Heuristik</a>
+              <a href="#m4-context" class="sidebar-link active"><span class="sidebar-link-num">01</span> Pertanyaan
+                Heuristik</a>
               <a href="#m4-incident" class="sidebar-link"><span class="sidebar-link-num">02</span> Insiden Blue Team</a>
-              <a href="#m4-validation" class="sidebar-link"><span class="sidebar-link-num">03</span> 5 Validation Questions</a>
+              <a href="#m4-validation" class="sidebar-link"><span class="sidebar-link-num">03</span> 5 Validation
+                Questions</a>
               <a href="#m4-ctf" class="sidebar-link"><span class="sidebar-link-num">04</span> CTF Flag Security</a>
-              <a href="#m4-reflection" class="sidebar-link"><span class="sidebar-link-num">05</span> Refleksi Kritis LAPS</a>
+              <a href="#m4-reflection" class="sidebar-link"><span class="sidebar-link-num">05</span> Refleksi Kritis
+                LAPS</a>
             </nav>
             <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
-              <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="app.navigateTo('dashboard')">&larr; Kembali ke Dashboard</button>
+              <button class="btn btn-secondary btn-sm" style="width: 100%;" onclick="app.navigateTo('dashboard')">&larr;
+                Kembali ke Dashboard</button>
             </div>
           </aside>
 
@@ -1828,11 +2244,13 @@
               <span class="badge badge-primary heuristic-stage-badge">LAPS-HEURISTIK: TAHAP 4</span>
               <h1 class="heuristic-title">"Apakah solusi ini tepat? Bagaimana kita bisa mengeceknya?"</h1>
               <p class="heuristic-subtitle">
-                Tahap verifikasi dan metakognisi: Korelasikan multi-evidence (syslog, alert timeline, dan konteks host), jawab pertanyaan validasi, buktikan flag serangan, dan rumuskan mitigasi teknis jangka panjang.
+                Tahap verifikasi dan metakognisi: Korelasikan multi-evidence (syslog, alert timeline, dan konteks host),
+                jawab pertanyaan validasi, buktikan flag serangan, dan rumuskan mitigasi teknis jangka panjang.
               </p>
               <div class="critical-thinking-aspect">
                 <span class="thinking-pill-dot"></span>
-                <span>Aspek Berpikir Kritis: <strong>Evaluation</strong>, <strong>Explanation</strong>, & <strong>Self-Regulation</strong></span>
+                <span>Aspek Berpikir Kritis: <strong>Evaluation</strong>, <strong>Explanation</strong>, &
+                  <strong>Self-Regulation</strong></span>
               </div>
             </div>
 
@@ -1840,14 +2258,21 @@
             <div class="content-box" id="m4-incident">
               <h2 class="content-box-title">Integrated Incident: Korelasi Bukti Multi-Timestamp</h2>
               <div class="ctf-terminal-wrap">
-                <div style="color: var(--accent); font-weight: 700; margin-bottom: 0.5rem;">// EVIDENCE 1 & 4: AUTHENTICATION SYSLOG & TIMELINE STREAM</div>
-                <div>08:14:32 WIB [AUTH.INFO] sshd[1402]: Failed password for invalid user root from 192.168.1.45 port 49152 ssh2</div>
-                <div>08:14:35 WIB [AUTH.INFO] sshd[1405]: Failed password for invalid user admin from 192.168.1.45 port 49154 ssh2</div>
-                <div>08:14:38 WIB [AUTH.INFO] sshd[1409]: Failed password for invalid user test from 192.168.1.45 port 49156 ssh2</div>
-                <div>08:14:41 WIB [AUTH.WARN] sshd[1415]: Failed password for invalid user oracle from 192.168.1.45 port 49158 ssh2</div>
-                <div>08:15:03 WIB [ALERT.CRIT] NIDS[2001221]: SIG="SSH Brute Force Attempt" COUNT=94 DST=192.168.1.10:22</div>
+                <div style="color: var(--accent); font-weight: 700; margin-bottom: 0.5rem;">// EVIDENCE 1 & 4:
+                  AUTHENTICATION SYSLOG & TIMELINE STREAM</div>
+                <div>08:14:32 WIB [AUTH.INFO] sshd[1402]: Failed password for invalid user root from 192.168.1.45 port
+                  49152 ssh2</div>
+                <div>08:14:35 WIB [AUTH.INFO] sshd[1405]: Failed password for invalid user admin from 192.168.1.45 port
+                  49154 ssh2</div>
+                <div>08:14:38 WIB [AUTH.INFO] sshd[1409]: Failed password for invalid user test from 192.168.1.45 port
+                  49156 ssh2</div>
+                <div>08:14:41 WIB [AUTH.WARN] sshd[1415]: Failed password for invalid user oracle from 192.168.1.45 port
+                  49158 ssh2</div>
+                <div>08:15:03 WIB [ALERT.CRIT] NIDS[2001221]: SIG="SSH Brute Force Attempt" COUNT=94 DST=192.168.1.10:22
+                </div>
                 <div style="margin-top: 0.75rem; color: #34D399;">// EVIDENCE 3 & 5: ENDPOINT HOST INVENTORY<br>
-                Host: LAB-PC-17 (IP: 192.168.1.45) | Lokasi: Laboratorium Komputer 2 | Pengguna Terdaftar: Siswa Kelas XI</div>
+                  Host: LAB-PC-17 (IP: 192.168.1.45) | Lokasi: Laboratorium Komputer 2 | Pengguna Terdaftar: Siswa Kelas
+                  XI</div>
               </div>
             </div>
 
@@ -1869,44 +2294,57 @@
 
               <!-- 3 Tiered Hints -->
               <div style="margin-bottom: 1.5rem;">
-                <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 0.5rem; overflow: hidden;">
-                  <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: space-between;" onclick="app.toggleHint(1)">
+                <div
+                  style="border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 0.5rem; overflow: hidden;">
+                  <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: space-between;"
+                    onclick="app.toggleHint(1)">
                     <span>Petunjuk 1 (Evidence Scaffolding)</span>
                     <span id="hint-icon-1">&darr; Buka</span>
                   </button>
-                  <div id="hint-body-1" style="display: none; padding: 0.85rem; font-size: 0.85rem; background: var(--surface-elevated);">
-                    Perhatikan perubahan nama pengguna (root, admin, test, oracle) dan waktu interval yang hanya berselang 2-3 detik. Pola ini mustahil dilakukan manusia secara manual.
+                  <div id="hint-body-1"
+                    style="display: none; padding: 0.85rem; font-size: 0.85rem; background: var(--surface-elevated);">
+                    Perhatikan perubahan nama pengguna (root, admin, test, oracle) dan waktu interval yang hanya
+                    berselang 2-3 detik. Pola ini mustahil dilakukan manusia secara manual.
                   </div>
                 </div>
 
-                <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 0.5rem; overflow: hidden;">
-                  <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: space-between;" onclick="app.toggleHint(2)">
+                <div
+                  style="border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 0.5rem; overflow: hidden;">
+                  <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: space-between;"
+                    onclick="app.toggleHint(2)">
                     <span>Petunjuk 2 (Pattern Identification)</span>
                     <span id="hint-icon-2">&darr; Buka</span>
                   </button>
-                  <div id="hint-body-2" style="display: none; padding: 0.85rem; font-size: 0.85rem; background: var(--surface-elevated);">
-                    Kombinasi percobaan dictionary username terhadap port 22 secara masif merupakan karakteristik serangan SSH Brute Force.
+                  <div id="hint-body-2"
+                    style="display: none; padding: 0.85rem; font-size: 0.85rem; background: var(--surface-elevated);">
+                    Kombinasi percobaan dictionary username terhadap port 22 secara masif merupakan karakteristik
+                    serangan SSH Brute Force.
                   </div>
                 </div>
 
                 <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden;">
-                  <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: space-between;" onclick="app.toggleHint(3)">
+                  <button class="btn btn-secondary btn-sm" style="width: 100%; justify-content: space-between;"
+                    onclick="app.toggleHint(3)">
                     <span>Petunjuk 3 (Flag Format)</span>
                     <span id="hint-icon-3">&darr; Buka</span>
                   </button>
-                  <div id="hint-body-3" style="display: none; padding: 0.85rem; font-size: 0.85rem; background: var(--surface-elevated);">
+                  <div id="hint-body-3"
+                    style="display: none; padding: 0.85rem; font-size: 0.85rem; background: var(--surface-elevated);">
                     Ketikkan flag persis: <code>FLAG{SSH_BRUTE_FORCE_DETECTED}</code>.
                   </div>
                 </div>
               </div>
 
               <div class="flag-submission-box">
-                <label for="input-flag" style="font-size: 0.85rem; font-weight: 700;">Masukkan Flag Bukti Serangan:</label>
+                <label for="input-flag" style="font-size: 0.85rem; font-weight: 700;">Masukkan Flag Bukti
+                  Serangan:</label>
                 <div class="flag-input-group">
                   <input type="text" id="input-flag" class="flag-input" placeholder="FLAG{...}" autocomplete="off">
-                  <button class="btn btn-primary" id="btn-submit-flag" onclick="app.submitFlag()">Verifikasi Flag</button>
+                  <button class="btn btn-primary" id="btn-submit-flag" onclick="app.submitFlag()">Verifikasi
+                    Flag</button>
                 </div>
-                <div id="flag-feedback" style="margin-top: 0.75rem; font-size: 0.85rem; font-weight: 700; display: none;"></div>
+                <div id="flag-feedback"
+                  style="margin-top: 0.75rem; font-size: 0.85rem; font-weight: 700; display: none;"></div>
               </div>
             </div>
 
@@ -1916,14 +2354,17 @@
               <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
                 Jawab 4 pertanyaan reflektif metakognisi berikut secara menyeluruh (minimal 100 karakter):
               </p>
-              <div style="background: var(--surface-elevated); padding: 0.85rem 1rem; border-radius: var(--radius-sm); font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+              <div
+                style="background: var(--surface-elevated); padding: 0.85rem 1rem; border-radius: var(--radius-sm); font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
                 1. Bukti apa yang membuat keputusan Anda dapat dipertanggungjawabkan?<br>
                 2. Apakah ada kemungkinan interpretasi Anda salah? Jelaskan.<br>
                 3. Bagaimana cara Anda memeriksa kembali keabsahan keputusan tersebut?<br>
                 4. Mitigasi teknis apa yang Anda rekomendasikan untuk server sekolah dan mengapa?
               </div>
 
-              <textarea id="textarea-reflection" class="reflection-textarea" placeholder="Tuliskan refleksi kritis Anda di sini (minimal 100 karakter)..." oninput="app.updateReflectionCount()"></textarea>
+              <textarea id="textarea-reflection" class="reflection-textarea"
+                placeholder="Tuliskan refleksi kritis Anda di sini (minimal 100 karakter)..."
+                oninput="app.updateReflectionCount()"></textarea>
               <div class="char-counter" id="reflection-char-count">0 / 100 karakter minimum</div>
 
               <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
@@ -1949,29 +2390,42 @@
         <button class="modal-close-btn" onclick="app.closeModal('modal-teacher')">&times;</button>
       </div>
       <div class="modal-body">
-        <div style="background: var(--warning-bg); border: 1px solid var(--warning-border); padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--warning-text); margin-bottom: 1.25rem;">
-          <strong>Pernyataan Metodologis Penelitian:</strong> Panel ini digunakan oleh guru/peneliti untuk mengamati keterlibatan siswa pada intervensi pembelajaran. Data interaksi tidak otomatis diklaim sebagai skor baku berpikir kritis tanpa instrumen tes yang divalidasi.
+        <div
+          style="background: var(--warning-bg); border: 1px solid var(--warning-border); padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--warning-text); margin-bottom: 1.25rem;">
+          <strong>Pernyataan Metodologis Penelitian:</strong> Panel ini digunakan oleh guru/peneliti untuk mengamati
+          keterlibatan siswa pada intervensi pembelajaran. Data interaksi tidak otomatis diklaim sebagai skor baku
+          berpikir kritis tanpa instrumen tes yang divalidasi.
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-          <div style="background: var(--surface-elevated); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+          <div
+            style="background: var(--surface-elevated); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
             <div style="font-size: 0.75rem; color: var(--text-muted);">DURASI AKTIF BELAJAR</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary);" id="teacher-time-spent">0 menit</div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary);" id="teacher-time-spent">0
+              menit</div>
           </div>
-          <div style="background: var(--surface-elevated); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <div
+            style="background: var(--surface-elevated); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
             <div style="font-size: 0.75rem; color: var(--text-muted);">EVENT LOG TERCATAT</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary);" id="teacher-event-count">0 Event</div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary);" id="teacher-event-count">0
+              Event</div>
           </div>
-          <div style="background: var(--surface-elevated); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <div
+            style="background: var(--surface-elevated); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
             <div style="font-size: 0.75rem; color: var(--text-muted);">ACAK OPSI SOAL</div>
             <div style="margin-top: 0.25rem;">
-              <button class="btn btn-secondary btn-sm" id="btn-toggle-randomize" onclick="app.toggleRandomization()">Acak: NONAKTIF (Konsisten)</button>
+              <button class="btn btn-secondary btn-sm" id="btn-toggle-randomize"
+                onclick="app.toggleRandomization()">Acak: NONAKTIF (Konsisten)</button>
             </div>
           </div>
         </div>
 
-        <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;">Event Log Interaksi Klien (Terbaru):</h4>
-        <div style="max-height: 220px; overflow-y: auto; background: var(--terminal-bg); color: var(--terminal-text); font-family: var(--font-mono); font-size: 0.75rem; padding: 0.85rem; border-radius: var(--radius-sm);" id="teacher-event-stream">
+        <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.5rem;">Event Log Interaksi Klien (Terbaru):
+        </h4>
+        <div
+          style="max-height: 220px; overflow-y: auto; background: var(--terminal-bg); color: var(--terminal-text); font-family: var(--font-mono); font-size: 0.75rem; padding: 0.85rem; border-radius: var(--radius-sm);"
+          id="teacher-event-stream">
           // Menunggu interaksi...
         </div>
       </div>
@@ -2008,7 +2462,8 @@
         <button class="modal-close-btn" onclick="app.closeModal('modal-reset')">&times;</button>
       </div>
       <div class="modal-body">
-        <p>Apakah Anda yakin ingin menghapus seluruh progres, jawaban latihan, skor pre/post-test, dan rekaman event pada perangkat ini? Tindakan ini tidak dapat dibatalkan.</p>
+        <p>Apakah Anda yakin ingin menghapus seluruh progres, jawaban latihan, skor pre/post-test, dan rekaman event
+          pada perangkat ini? Tindakan ini tidak dapat dibatalkan.</p>
       </div>
       <div class="modal-footer">
         <button class="btn btn-secondary" onclick="app.closeModal('modal-reset')">Batal</button>
@@ -3289,9 +3744,9 @@
         } else if (format === 'csv') {
           let csv = "Timestamp,Nama,Kelas,Absen,PreTest_Score,PostTest_Score,M1_Status,M2_Status,M3_Status,M4_Status,Hints_Count,Reflection_Length\n";
           csv += `"${new Date().toISOString()}","${state.student.name}","${state.student.className}","${state.student.number}",` +
-                 `"${state.scores.pretest}","${state.scores.posttest}",` +
-                 `"${state.progress.meeting1}","${state.progress.meeting2}","${state.progress.meeting3}","${state.progress.meeting4}",` +
-                 `"${state.ctf.hintsUsed.length}","${(state.ctf.reflection || '').length}"\n`;
+            `"${state.scores.pretest}","${state.scores.posttest}",` +
+            `"${state.progress.meeting1}","${state.progress.meeting2}","${state.progress.meeting3}","${state.progress.meeting4}",` +
+            `"${state.ctf.hintsUsed.length}","${(state.ctf.reflection || '').length}"\n`;
 
           const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
           downloadBlob(blob, `${filename}.csv`);
@@ -3583,4 +4038,5 @@
     });
   </script>
 </body>
+
 </html>

@@ -21,11 +21,19 @@ import { unlockHint, isHintUnlocked, getUnlockedHintsCount } from '../modules/ct
 import { showToast } from '../components/Toast.js';
 import { logEvent } from '../modules/analytics/eventLogger.js';
 import { createIcon } from '../components/Icon.js';
+import { attachPageAntiCheatGuard, attachReasoningAntiPasteGuard, detectGibberishOrRepetitiveText } from '../utils/antiCheat.js';
 
 export function createCtfInvestigationPage(arg) {
   const container = createElement('div', { className: 'ctf-investigation-page page-container' });
   const params = arg?.params || arg || {};
   const challengeId = params.id;
+
+  attachPageAntiCheatGuard(container, {
+    pageContext: `/ctf/${challengeId || 'case'}`,
+    pageLabel: `Investigasi CTF (${challengeId || 'Kasus'})`,
+    blockSelection: true,
+    monitorTabSwitch: true
+  });
 
   const challenge = getChallengeById(challengeId);
 
@@ -34,7 +42,7 @@ export function createCtfInvestigationPage(arg) {
       <div class="card alert alert-danger" style="margin: 2rem auto; max-width: 600px; text-align: center;">
         <h2>Kasus Tidak Ditemukan</h2>
         <p>Kasus CTF dengan ID <code>${escapeHtml(challengeId || 'undefined')}</code> tidak terdaftar di repositori kasus nyata.</p>
-        <button class="btn btn-primary" id="btn-back-to-ctf">← Kembali ke Bank Kasus CTF</button>
+        <button class="btn btn-primary" id="btn-back-to-ctf">Kembali ke Bank Kasus CTF</button>
       </div>
     `;
     const backBtn = container.querySelector('#btn-back-to-ctf');
@@ -76,8 +84,9 @@ export function createCtfInvestigationPage(arg) {
       className: 'ctf-investigation-nav',
       children: [
         createElement('button', {
-          className: 'btn btn-outline btn-sm',
-          text: '← Kembali ke Bank Kasus CTF',
+          className: 'btn btn-outline btn-sm nav-back-bold',
+          style: { fontWeight: '700', fontSize: '0.95rem' },
+          text: 'Kembali ke Bank Kasus CTF',
           events: {
             click: () => router.navigate('/ctf')
           }
@@ -123,7 +132,18 @@ export function createCtfInvestigationPage(arg) {
             createElement('span', { text: `Teknologi: ${challenge.affectedTechnology}` })
           ]
         }),
-        // LAPS Progress Tracker Bar
+        // Concept Link Badge (Menghubungkan CTF dengan Materi Modul 1–3)
+        createElement('div', {
+          className: 'concept-link-badge-row',
+          style: { margin: '0.6rem 0' },
+          children: [
+            createElement('span', {
+              className: 'concept-link-badge',
+              text: 'Koneksi Materi Modul 1 (TCP/IP & Handshake) • Modul 2 (IPv4 & RFC 1918) • Modul 3 (Analisis Paket & Wireshark)'
+            })
+          ]
+        }),
+        // LAPS Progress Tracker Bar (4 Langkah Konsisten)
         createElement('div', {
           className: 'ctf-laps-tracker',
           children: [
@@ -131,28 +151,28 @@ export function createCtfInvestigationPage(arg) {
               className: 'laps-step active',
               children: [
                 createElement('span', { className: 'step-dot', text: '1' }),
-                createElement('span', { className: 'step-text', text: 'Understand (Analisis Insiden)' })
+                createElement('span', { className: 'step-text', text: '1. Pahami Masalah' })
               ]
             }),
             createElement('div', {
               className: 'laps-step active',
               children: [
                 createElement('span', { className: 'step-dot', text: '2' }),
-                createElement('span', { className: 'step-text', text: 'Plan (Telaah Bukti)' })
+                createElement('span', { className: 'step-text', text: '2. Susun Rencana' })
               ]
             }),
             createElement('div', {
               className: `laps-step ${Object.keys(questionAnswers).length > 0 ? 'active' : ''}`,
               children: [
                 createElement('span', { className: 'step-dot', text: '3' }),
-                createElement('span', { className: 'step-text', text: 'Execute (Korelasi & Flag)' })
+                createElement('span', { className: 'step-text', text: '3. Eksekusi & Alasan' })
               ]
             }),
             createElement('div', {
               className: `laps-step ${isSolved ? 'active done' : ''}`,
               children: [
                 createElement('span', { className: 'step-dot', text: '4' }),
-                createElement('span', { className: 'step-text', text: 'Review (Mitigasi & Refleksi)' })
+                createElement('span', { className: 'step-text', text: '4. Cek Kembali' })
               ]
             })
           ]
@@ -683,7 +703,7 @@ export function createCtfInvestigationPage(arg) {
           createElement('div', {
             className: 'laps-reflection-box',
             children: [
-              createElement('h4', { text: 'Refleksi Metakognitif (LAPS-Heuristik — Meninjau Kembali)' }),
+              createElement('h4', { text: 'Refleksi Metakognitif (LAPS–Heuristik: Meninjau Kembali)' }),
               createElement('p', {
                 className: 'text-xs text-muted',
                 text: '“Apakah solusi ini tepat? Bagaimana kita bisa mengeceknya?” Jawab pertanyaan refleksi di bawah untuk melengkapi portofolio analis SOC Anda:'
@@ -693,6 +713,34 @@ export function createCtfInvestigationPage(arg) {
                 style: { display: 'flex', flexDirection: 'column', gap: '0.75rem', margin: '0.75rem 0' },
                 children: reflectionQuestions.map((qText, qIdx) => {
                   const savedVal = typeof savedReflections === 'object' ? (savedReflections[`ref_${qIdx}`] || '') : (qIdx === 0 ? savedReflections : '');
+                  const refTextarea = createElement('textarea', {
+                    className: 'form-control reflection-textarea',
+                    rows: 2,
+                    placeholder: 'Tuliskan telaah Anda menggunakan kalimat sendiri...',
+                    value: savedVal,
+                    events: {
+                      input: (e) => {
+                        const val = e.target.value;
+                        store.setState(prev => {
+                          const curr = prev.ctf?.reflections?.[challenge.id] || {};
+                          const updated = typeof curr === 'object' ? { ...curr, [`ref_${qIdx}`]: val } : { ref_0: val };
+                          return {
+                            ctf: {
+                              ...prev.ctf,
+                              reflections: {
+                                ...(prev.ctf?.reflections || {}),
+                                [challenge.id]: updated
+                              }
+                            }
+                          };
+                        });
+                      }
+                    }
+                  });
+                  attachReasoningAntiPasteGuard(refTextarea, {
+                    missionSlug: challenge.id,
+                    stepNumber: qIdx + 1
+                  });
                   return createElement('div', {
                     className: 'reflection-field',
                     children: [
@@ -701,30 +749,7 @@ export function createCtfInvestigationPage(arg) {
                         style: { fontWeight: '600', display: 'block', marginBottom: '0.25rem' },
                         text: `${qIdx + 1}. ${qText}`
                       }),
-                      createElement('textarea', {
-                        className: 'form-control reflection-textarea',
-                        rows: 2,
-                        placeholder: 'Tuliskan telaah Anda...',
-                        value: savedVal,
-                        events: {
-                          input: (e) => {
-                            const val = e.target.value;
-                            store.setState(prev => {
-                              const curr = prev.ctf?.reflections?.[challenge.id] || {};
-                              const updated = typeof curr === 'object' ? { ...curr, [`ref_${qIdx}`]: val } : { ref_0: val };
-                              return {
-                                ctf: {
-                                  ...prev.ctf,
-                                  reflections: {
-                                    ...(prev.ctf?.reflections || {}),
-                                    [challenge.id]: updated
-                                  }
-                                }
-                              };
-                            });
-                          }
-                        }
-                      })
+                      refTextarea
                     ]
                   });
                 })

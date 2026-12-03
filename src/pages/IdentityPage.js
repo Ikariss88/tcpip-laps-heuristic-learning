@@ -1,6 +1,6 @@
 /**
  * Identity Page
- * Collects student classroom profile (Nama, Kelas XI TJKT, Nomor Presensi).
+ * Collects student classroom profile (Nama, Kelas X TJKT 2, Nomor Presensi).
  */
 
 import { createElement } from '../utils/dom.js';
@@ -88,9 +88,9 @@ export function createIdentityPage() {
     attributes: {
       type: 'text',
       required: 'true',
-      placeholder: 'Contoh: XI TJKT 1'
+      placeholder: 'Contoh: X TJKT 2'
     },
-    value: current.className || 'XI TJKT 1'
+    value: current.className && !current.className.includes('XI') ? current.className : 'X TJKT 2'
   });
   classGroup.appendChild(classInput);
 

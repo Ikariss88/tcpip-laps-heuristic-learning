@@ -1,106 +1,224 @@
 /**
- * Application Entry Point
- * Wires router, global state, stylesheets, time tracking, and initializes app mounting.
+ * Application Entry Point — TCP/IP & Internet Protocol Learning Lab (Kelas X)
+ * Student Portal (Modul 1 & Modul 2) + Teacher/Researcher Admin Panel.
  */
 
 import './styles/main.css';
 
 import { router } from './app/router.js';
-import { store } from './app/state.js';
 import { createApp } from './app/App.js';
-import { startTimeTracker } from './modules/analytics/timeTracker.js';
-import { logEvent } from './modules/analytics/eventLogger.js';
+import { api } from './api/client.js';
 
-// Import Pages
-import { createLandingPage } from './pages/LandingPage.js';
-import { createIdentityPage } from './pages/IdentityPage.js';
-import { createOnboardingPage } from './pages/OnboardingPage.js';
+// Student Pages
+import { createLoginPage } from './pages/LoginPage.js';
 import { createDashboardPage } from './pages/DashboardPage.js';
-import { createLearningPathPage } from './pages/LearningPathPage.js';
-import { createMeetingPage } from './pages/MeetingPage.js';
+import { createModulePage } from './pages/ModulePage.js';
+import { createLapsMissionPage } from './pages/LapsMissionPage.js';
+import { createLeaderboardPage } from './pages/LeaderboardPage.js';
+import { createOnboardingPage } from './pages/OnboardingPage.js';
 import { createPreTestPage } from './pages/PreTestPage.js';
 import { createPostTestPage } from './pages/PostTestPage.js';
-import { createCompletionPage } from './pages/CompletionPage.js';
-import { createProgressPage } from './pages/ProgressPage.js';
-import { createSettingsPage } from './pages/SettingsPage.js';
 import { createResearchModePage } from './pages/ResearchModePage.js';
-import { createCtfLibraryPage } from './pages/CtfLibraryPage.js';
 import { createCtfInvestigationPage } from './pages/CtfInvestigationPage.js';
-import { createLeaderboardPage } from './pages/LeaderboardPage.js';
-import { createProfilePage } from './pages/ProfilePage.js';
-import { createReviewPage } from './pages/ReviewPage.js';
-import { createBookmarksPage } from './pages/BookmarksPage.js';
 
-// Import Admin Pages
+// Admin Pages
 import { createAdminLoginPage } from './pages/admin/AdminLoginPage.js';
-import { createAdminOverviewPage } from './pages/admin/AdminOverviewPage.js';
+import { createAdminDashboardPage } from './pages/admin/AdminDashboardPage.js';
 import { createAdminStudentsPage } from './pages/admin/AdminStudentsPage.js';
-import { createAdminQuestionsPage } from './pages/admin/AdminQuestionsPage.js';
-import { createAdminCtfPage } from './pages/admin/AdminCtfPage.js';
-import { createAdminAnalyticsPage } from './pages/admin/AdminAnalyticsPage.js';
-import { createAdminResearchPage } from './pages/admin/AdminResearchPage.js';
-import { createAdminAuditLogsPage } from './pages/admin/AdminAuditLogsPage.js';
+import { createAdminProgressPage } from './pages/admin/AdminProgressPage.js';
+import { createAdminLapsLogPage } from './pages/admin/AdminLapsLogPage.js';
 
-function init() {
-  // Apply saved theme
-  const currentTheme = store.getState().settings?.theme || 'system';
-  document.documentElement.setAttribute('data-theme', currentTheme);
+/**
+ * Session state — cached client-side after API check
+ */
+export const sessionState = {
+  user: null,
+  authenticated: false
+};
 
-  // Mount root app
+async function init() {
   const appContainer = document.getElementById('app');
   if (!appContainer) {
-    console.error('Root container #app not found in document.');
+    console.error('Root container #app not found.');
     return;
+  }
+
+  // Check existing session
+  const sessionCheck = await api.getSession();
+  if (sessionCheck.success && sessionCheck.authenticated) {
+    sessionState.user = sessionCheck.user;
+    sessionState.authenticated = true;
   }
 
   const appElement = createApp();
   appContainer.appendChild(appElement);
 
-  // Register Student Routes
-  router.register('/', createLandingPage);
-  router.register('/identity', createIdentityPage);
-  router.register('/onboarding', createOnboardingPage);
-  router.register('/dashboard', createDashboardPage);
-  router.register('/learning-path', createLearningPathPage);
-  router.register('/meeting/:id', createMeetingPage);
-  router.register('/ctf', createCtfLibraryPage);
-  router.register('/ctf/:id', createCtfInvestigationPage);
-  router.register('/leaderboard', createLeaderboardPage);
-  router.register('/profile', createProfilePage);
-  router.register('/review', createReviewPage);
-  router.register('/portfolio', createReviewPage);
-  router.register('/bookmarks', createBookmarksPage);
-  router.register('/evidence', createBookmarksPage);
-  router.register('/pre-test', createPreTestPage);
-  router.register('/post-test', createPostTestPage);
-  router.register('/completion', createCompletionPage);
-  router.register('/progress', createProgressPage);
-  router.register('/metrics', createProgressPage);
-  router.register('/settings', createSettingsPage);
-  router.register('/research', createResearchModePage);
+  const isStudentPortalRole = (role) => role === 'siswa' || role === 'audit';
 
-  // Register Admin Routes
-  router.register('/admin/login', createAdminLoginPage);
-  router.register('/admin', createAdminOverviewPage);
-  router.register('/admin/students', createAdminStudentsPage);
-  router.register('/admin/questions', createAdminQuestionsPage);
-  router.register('/admin/ctf', createAdminCtfPage);
-  router.register('/admin/analytics', createAdminAnalyticsPage);
-  router.register('/admin/research', createAdminResearchPage);
-  router.register('/admin/audit-logs', createAdminAuditLogsPage);
-
-  // Start passive research telemetry
-  startTimeTracker();
-  logEvent('app_started', {
-    userAgent: navigator.userAgent,
-    timestamp: new Date().toISOString()
+  // ── Student Routes ──
+  router.register('/', () => {
+    if (sessionState.authenticated && isStudentPortalRole(sessionState.user?.role)) {
+      const onboardingDone = Boolean(
+        sessionState.user?.onboardingCompleted || Number(sessionState.user?.onboarding_completed) === 1
+      );
+      router.navigate(onboardingDone ? '/dashboard' : '/onboarding');
+      return null;
+    }
+    if (sessionState.authenticated && sessionState.user?.role === 'admin') {
+      router.navigate('/admin');
+      return null;
+    }
+    return createLoginPage();
   });
 
-  // Start router navigation
+  router.register('/dashboard', () => {
+    if (!sessionState.authenticated || !isStudentPortalRole(sessionState.user?.role)) {
+      router.replace('/');
+      return null;
+    }
+    return createDashboardPage();
+  });
+
+  router.register('/modul/:id', (params) => {
+    if (!sessionState.authenticated || !isStudentPortalRole(sessionState.user?.role)) {
+      router.replace('/');
+      return null;
+    }
+    return createModulePage(params);
+  });
+
+  router.register('/misi/:id', (params) => {
+    if (!sessionState.authenticated || !isStudentPortalRole(sessionState.user?.role)) {
+      router.replace('/');
+      return null;
+    }
+    return createLapsMissionPage(params);
+  });
+
+  router.register('/leaderboard', () => {
+    if (!sessionState.authenticated) {
+      router.replace('/');
+      return null;
+    }
+    if (isStudentPortalRole(sessionState.user?.role)) {
+      router.replace('/dashboard');
+      return null;
+    }
+    return createLeaderboardPage();
+  });
+
+  router.register('/admin/peringkat', () => {
+    if (!sessionState.authenticated || sessionState.user?.role !== 'admin') {
+      router.replace(isStudentPortalRole(sessionState.user?.role) ? '/dashboard' : '/admin/login');
+      return null;
+    }
+    return createLeaderboardPage();
+  });
+
+  router.register('/onboarding', () => {
+    if (!sessionState.authenticated || !isStudentPortalRole(sessionState.user?.role)) {
+      router.replace('/');
+      return null;
+    }
+    const onboardingDone = Boolean(
+      sessionState.user?.onboardingCompleted || Number(sessionState.user?.onboarding_completed) === 1
+    );
+    if (onboardingDone) {
+      router.navigate('/dashboard');
+      return null;
+    }
+    return createOnboardingPage();
+  });
+
+  router.register('/pretest', () => {
+    return createPreTestPage();
+  });
+
+  router.register('/posttest', () => {
+    return createPostTestPage();
+  });
+
+  router.register('/research', () => {
+    if (!sessionState.authenticated || sessionState.user?.role !== 'admin') {
+      router.navigate(isStudentPortalRole(sessionState.user?.role) ? '/dashboard' : '/admin/login');
+      return document.createElement('div');
+    }
+    return createResearchModePage();
+  });
+
+  router.register('/admin/riset', () => {
+    if (!sessionState.authenticated || sessionState.user?.role !== 'admin') {
+      router.navigate('/admin/login');
+      return document.createElement('div');
+    }
+    return createResearchModePage();
+  });
+
+  router.register('/ctf/:id', (params) => {
+    return createCtfInvestigationPage(params);
+  });
+
+  // ── Admin Routes ──
+  router.register('/admin/login', () => {
+    if (sessionState.authenticated && sessionState.user?.role === 'admin') {
+      router.navigate('/admin');
+      return document.createElement('div');
+    }
+    return createAdminLoginPage();
+  });
+
+  router.register('/admin', () => {
+    if (!sessionState.authenticated || sessionState.user?.role !== 'admin') {
+      router.navigate('/admin/login');
+      return document.createElement('div');
+    }
+    return createAdminDashboardPage();
+  });
+
+  router.register('/admin/siswa', () => {
+    if (!sessionState.authenticated || sessionState.user?.role !== 'admin') {
+      router.navigate('/admin/login');
+      return document.createElement('div');
+    }
+    return createAdminStudentsPage();
+  });
+
+  router.register('/admin/progres', () => {
+    if (!sessionState.authenticated || sessionState.user?.role !== 'admin') {
+      router.navigate('/admin/login');
+      return document.createElement('div');
+    }
+    return createAdminProgressPage();
+  });
+
+  router.register('/admin/log-laps', () => {
+    if (!sessionState.authenticated || sessionState.user?.role !== 'admin') {
+      router.navigate('/admin/login');
+      return document.createElement('div');
+    }
+    return createAdminLapsLogPage();
+  });
+
+  // Fallback Route
+  router.register('*', () => {
+    if (sessionState.authenticated && sessionState.user?.role === 'admin') {
+      router.navigate('/admin');
+    } else if (sessionState.authenticated && isStudentPortalRole(sessionState.user?.role)) {
+      router.navigate('/dashboard');
+    } else {
+      router.navigate('/');
+    }
+    return document.createElement('div');
+  });
+
+  // Start router
   router.init();
+  if (typeof window !== 'undefined') {
+    window.__appRouter = router;
+  }
 }
 
-// Boot application
+// Boot
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {

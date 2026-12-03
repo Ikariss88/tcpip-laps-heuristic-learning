@@ -480,9 +480,9 @@ export const WEB_CHALLENGES = [
         question: "Berdasarkan potongan paket yang terpotong di atas tanpa ada log respons aplikasi, apa keputusan triase yang paling tepat?",
         type: "single_choice",
         options: [
-          { id: "a", text: "True Positive — Pasti server sudah diambil alih total" },
-          { id: "b", text: "Need More Evidence — Data terpotong dan memerlukan log host/PCAP penuh untuk konfirmasi" },
-          { id: "c", text: "False Positive — Abaikan saja karena tidak penting" },
+          { id: "a", text: "True Positive: Pasti server sudah diambil alih total" },
+          { id: "b", text: "Need More Evidence: Data terpotong dan memerlukan log host/PCAP penuh untuk konfirmasi" },
+          { id: "c", text: "False Positive: Abaikan saja karena tidak penting" },
           { id: "d", text: "Matikan langsung seluruh listrik gedung kantor" }
         ],
         correctAnswer: "b",

@@ -44,7 +44,7 @@ export function createCtfLibraryPage() {
         createElement('h1', { text: 'Bank Kasus Nyata & Investigasi Insiden Keamanan (CTF)' }),
         createElement('p', {
           className: 'ctf-hero-description',
-          text: 'Pelajari investigasi insiden siber yang diadaptasi dari insiden nyata terverifikasi (CISA Advisories, NIST NVD, MITRE ATT&CK). Seluruh simulasi berjalan di dataset dan telemetri lokal buatan yang aman—tanpa pernah menyerang target atau infrastruktur publik nyata.'
+          text: 'Pelajari investigasi insiden siber yang diadaptasi dari insiden nyata terverifikasi (CISA Advisories, NIST NVD, MITRE ATT&CK). Seluruh simulasi berjalan di dataset dan telemetri lokal buatan yang aman, tanpa pernah menyerang target atau infrastruktur publik nyata.'
         }),
         // Safety Warning Box
         createElement('div', {

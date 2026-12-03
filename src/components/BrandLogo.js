@@ -33,11 +33,11 @@ const SIZE_CONFIG = {
  * @param {boolean} options.isDarkSurface
  */
 export function getLogoMarkSvg({ size = 32, isDarkSurface = false } = {}) {
-  const p1 = isDarkSurface ? '#ffffff' : '#1c061e';
-  const p2 = isDarkSurface ? '#c084fc' : '#4a154b';
-  const p3 = isDarkSurface ? '#e9d5ff' : '#2d0b32';
-  const green = isDarkSurface ? '#34d399' : '#007a5a';
-  const dot = isDarkSurface ? '#1c061e' : '#ffffff';
+  const p1 = isDarkSurface ? '#a78bfa' : '#7c3aed';
+  const p2 = isDarkSurface ? '#7c3aed' : '#4a154b';
+  const p3 = isDarkSurface ? '#8a5cf5' : '#2d0b32';
+  const green = isDarkSurface ? '#c4b5fd' : '#6d28d9';
+  const dot = isDarkSurface ? '#171717' : '#ffffff';
 
   return `
     <svg viewBox="0 0 32 32" width="${size}" height="${size}" fill="none" role="img" aria-label="IDS Learning Lab Logo Mark" class="brand-logo-svg" style="display:inline-block;vertical-align:middle;flex-shrink:0;">
@@ -65,7 +65,8 @@ export function renderBrandLogoHtml({
   showSubtitle = true
 } = {}) {
   const config = SIZE_CONFIG[size] || SIZE_CONFIG.md;
-  const isDarkSurface = variant === 'light' || variant === 'reverse';
+  const isDarkTheme = typeof document !== 'undefined' ? document.documentElement.getAttribute('data-theme') !== 'light' : true;
+  const isDarkSurface = variant === 'light' || variant === 'reverse' ? true : isDarkTheme;
   const markOnly = variant === 'mark';
   const isCompact = variant === 'compact';
 
@@ -75,12 +76,12 @@ export function renderBrandLogoHtml({
     return `<span class="brand-logo-mark-wrap brand-logo--mark brand-logo--${size} ${className}" aria-label="IDS Learning Lab">${markSvg}</span>`;
   }
 
-  const textColor = isDarkSurface ? '#ffffff' : '#1c061e';
-  const subColor = isDarkSurface ? '#c084fc' : '#4a154b';
+  const textColor = 'var(--color-text-emphasis)';
+  const subColor = 'var(--color-accent)';
   const titleHtml = isCompact
-    ? 'IDS'
-    : `IDS <span style="font-weight:500;opacity:0.9;">LEARNING LAB</span>`;
-  const subtitleText = isCompact ? 'SOC LAB' : 'LAPS–HEURISTIK WORKSTATION';
+    ? 'TCP/IP'
+    : `TCP/IP <span style="font-weight:500;opacity:0.9;">LAB</span>`;
+  const subtitleText = isCompact ? 'KELAS X' : 'JARINGAN DASAR KELAS X';
 
   return `
     <span class="brand-logo-content brand-logo--${variant} brand-logo--${size} ${className}" style="display:inline-flex;align-items:center;gap:${config.gap}px;text-decoration:none;user-select:none;white-space:nowrap;">
@@ -111,7 +112,7 @@ export function createBrandLogo({
   onClick = null
 } = {}) {
   const tag = href ? 'a' : 'div';
-  const attributes = href ? { href, 'aria-label': 'IDS Learning Lab Beranda' } : { 'aria-label': 'IDS Learning Lab' };
+  const attributes = href ? { href, 'aria-label': 'TCP/IP Learning Lab Beranda' } : { 'aria-label': 'TCP/IP Learning Lab' };
   
   const element = createElement(tag, {
     className: `brand-logo-container ${className}`.trim(),

@@ -1,3 +1,14 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Temporary & local agent/analysis files
+scratch/
+graphify-out/
+.agents/
+CLAUDE.md
+
 # Logs
 logs
 *.log

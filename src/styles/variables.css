@@ -1,60 +1,263 @@
 /**
- * IDS Learning Lab - Design Tokens System
- * Editorial Minimalism + Bold Accent (Purple & Security Green)
- * Linear / Vercel design philosophy adapted to Cybersecurity Education.
+ * Obsidian — Crystalline Knowledge Vault Design Tokens System
+ * A sharp, faceted digital space built for clarity and focus, with glowing violet veins of interaction.
+ * Foundation: near-black Abyss (#171717) canvas, Surface (#1e1e1e) elevated panels,
+ * Graphite (#3f3f3f) borders, Bright Gray (#eeeeee) primary text,
+ * Amethyst (#7c3aed) & Lavender (#a78bfa) interactive functional beacons,
+ * and 1px white inset luminescence (rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset).
  */
 
 :root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  /* =========================================================================
+     1. OBSIDIAN CANONICAL COLOR TOKENS (DARK MODE)
+     ========================================================================= */
+  --color-white: #ffffff;
+  --color-bright-gray: #eeeeee;
+  --color-medium-gray: #bcbcbc;
+  --color-muted-gray: #a3a3a3;
+  --color-graphite-border: #3f3f3f;
+  --color-surface: #1e1e1e;
+  --color-abyss: #171717;
+  --color-amethyst: #7c3aed;
+  --color-lavender: #a78bfa;
+  --color-tag-background: #8a5cf5;
+  --color-success-green: #4ade80;
+  --color-warning-yellow: #facc15;
+  --color-error-red: #f87171;
 
-  /* 1. Core Semantic Color System (Warm Light / Purple & Green) */
-  --color-primary: #1c061e;
-  --color-primary-strong: #4a154b;
-  --color-primary-soft: #f4ecf5;
-  --color-primary-glow: rgba(74, 21, 75, 0.08);
+  /* Mapped Palette Tokens for Full Component Compatibility */
+  --color-void-black: var(--color-abyss);      /* #171717 */
+  --color-obsidian: var(--color-surface);      /* #1e1e1e */
+  --color-carbon: #171717;                     /* #171717 */
+  --color-graphite: #252525;                   /* Elevated button/pill surface */
+  --color-slate: #241f31;                      /* Violet-tinted dark surface */
+  --color-ash: var(--color-graphite-border);   /* #3f3f3f — Borders & dividers */
+  --color-steel: #525252;                      /* Hover border */
+  --color-fog: #737373;
+  --color-smoke: var(--color-muted-gray);      /* #a3a3a3 — Tertiary text */
+  --color-cloud: var(--color-medium-gray);     /* #bcbcbc — Secondary text */
+  --color-silver: var(--color-bright-gray);    /* #eeeeee — Primary body text */
+  --color-bone: var(--color-muted-gray);       /* #a3a3a3 */
+  --color-paper-white: var(--color-bright-gray); /* #eeeeee — Headings & primary text */
+  --color-signal-violet: var(--color-lavender);  /* #a78bfa */
+  --color-live-wire: var(--color-lavender);      /* #a78bfa */
+  --color-circuit-teal: var(--color-success-green); /* #4ade80 */
 
-  --color-accent: #007a5a;
-  --color-accent-soft: #e8f5f1;
-  --color-accent-hover: #006349;
+  /* Surfaces */
+  --surface-void: var(--color-abyss);
+  --surface-obsidian: var(--color-surface);
+  --surface-carbon: #171717;
+  --surface-graphite: #252525;
+  --surface-slate: #241f31;
 
-  --color-background: #f4ede4;
-  --color-surface: #ffffff;
-  --color-surface-soft: #eee5db;
-  --color-surface-hover: #e6dcce;
+  /* Semantic UI Mappings */
+  --color-background: var(--color-abyss);
+  --color-surface: #1e1e1e;
+  --color-surface-soft: #242424;
+  --color-surface-hover: #2a2a2a;
+  --color-surface-glass: rgba(23, 23, 23, 0.88);
 
-  --color-text: #1c061e;
-  --color-text-muted: #6f6670;
-  --color-text-subtle: #988e99;
-  --color-text-inverted: #ffffff;
+  --color-border: var(--color-graphite-border);
+  --color-border-subtle: rgba(255, 255, 255, 0.05);
+  --color-border-focus: var(--color-lavender);
 
-  --color-border: #d8cec3;
-  --color-border-subtle: #e5ded5;
-  --color-border-focus: #4a154b;
+  /* Brand Accents — Obsidian Electric Violet (Amethyst & Lavender) */
+  /* Primary: Amethyst (#7c3aed) for primary CTA buttons */
+  --color-primary: var(--color-amethyst);
+  --color-primary-strong: #6d28d9;
+  --color-primary-soft: rgba(138, 92, 245, 0.15);
+  --color-primary-glow: rgba(124, 58, 237, 0.32);
+  --color-primary-fill: var(--color-amethyst);
+  --color-primary-text: var(--color-white);
 
-  --color-success: #007a5a;
-  --color-success-bg: #e8f5f1;
-  --color-success-border: #a4d4c5;
-  --color-success-text: #005a42;
+  /* Accent: Lavender (#a78bfa) for links, badge text, and active states */
+  --color-accent: var(--color-lavender);
+  --color-accent-soft: rgba(138, 92, 245, 0.15);
+  --color-accent-hover: #c4b5fd;
+  --color-accent-glow: rgba(167, 139, 250, 0.25);
 
-  --color-warning: #b7791f;
-  --color-warning-bg: #fff8eb;
-  --color-warning-border: #f8dfaa;
-  --color-warning-text: #87540d;
+  /* Circuit Accent */
+  --color-circuit: var(--color-success-green);
 
-  --color-danger: #b42318;
-  --color-danger-bg: #fdf2f2;
-  --color-danger-border: #f9c2be;
-  --color-danger-text: #8f1b13;
+  /* Typography Colors */
+  --color-text: var(--color-bright-gray);
+  --color-text-emphasis: var(--color-white);
+  --color-text-muted: var(--color-medium-gray);
+  --color-text-subtle: var(--color-muted-gray);
+  --color-text-inverted: var(--color-abyss);
 
-  --color-info: #4a154b;
-  --color-info-bg: #f7eff7;
-  --color-info-border: #dec0df;
-  --color-info-text: #370c38;
+  /* Semantic Alerts (Obsidian Tokens) */
+  --color-success: var(--color-success-green);
+  --color-success-bg: rgba(74, 222, 128, 0.12);
+  --color-success-border: rgba(74, 222, 128, 0.3);
+  --color-success-text: var(--color-success-green);
 
-  /* Backward Compatibility Aliases */
-  --primary: var(--color-primary-strong);
-  --primary-hover: var(--color-primary);
+  --color-warning: var(--color-warning-yellow);
+  --color-warning-bg: rgba(250, 204, 21, 0.12);
+  --color-warning-border: rgba(250, 204, 21, 0.3);
+  --color-warning-text: var(--color-warning-yellow);
+
+  --color-danger: var(--color-error-red);
+  --color-danger-bg: rgba(248, 113, 113, 0.12);
+  --color-danger-border: rgba(248, 113, 113, 0.3);
+  --color-danger-text: var(--color-error-red);
+
+  --color-info: var(--color-lavender);
+  --color-info-bg: rgba(138, 92, 245, 0.15);
+  --color-info-border: rgba(167, 139, 250, 0.3);
+  --color-info-text: var(--color-lavender);
+
+  /* Terminal Console Specifics */
+  --terminal-bg: var(--color-abyss);
+  --terminal-header: var(--color-surface);
+  --terminal-text: var(--color-bright-gray);
+  --terminal-border: var(--color-graphite-border);
+  --terminal-hl-key: var(--color-success-green);
+  --terminal-hl-val: var(--color-lavender);
+  --terminal-hl-alert: var(--color-error-red);
+  --terminal-hl-warn: var(--color-warning-yellow);
+
+  /* =========================================================================
+     2. TYPOGRAPHY SCALE & TOKENS (OBSIDIAN SYSTEM UI)
+     ========================================================================= */
+  --font-ui-sans-serif-system-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-ui-sans-serif-system-ui);
+  --font-serif: var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Weights */
+  --font-weight-light: 400;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Scale */
+  --text-caption: 12px;
+  --leading-caption: 1.5;
+  --tracking-caption: -0.24px;
+
+  --text-body-sm: 14px;
+  --leading-body-sm: 1.5;
+  --tracking-body-sm: -0.28px;
+
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --tracking-body: -0.32px;
+
+  --text-subheading: 18px;
+  --leading-subheading: 1.4;
+  --tracking-subheading: -0.36px;
+
+  --text-heading-sm: 24px;
+  --leading-heading-sm: 1.33;
+  --tracking-heading-sm: -0.48px;
+
+  --text-heading: 28px;
+  --leading-heading: 1.25;
+  --tracking-heading: -0.56px;
+
+  --text-heading-lg: 36px;
+  --leading-heading-lg: 1.25;
+  --tracking-heading-lg: -0.72px;
+
+  --text-display: 60px;
+  --leading-display: 1.1;
+  --tracking-display: -1.2px;
+
+  /* =========================================================================
+     3. SPACING & SHAPES (OBSIDIAN SPECS: 4PX BASE, COMPACT DENSITY)
+     ========================================================================= */
+  --spacing-unit: 4px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-60: 60px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --spacing-128: 128px;
+  --spacing-200: 200px;
+  --spacing-224: 224px;
+
+  /* Space aliases */
+  --space-1: var(--spacing-4);
+  --space-2: var(--spacing-8);
+  --space-3: var(--spacing-12);
+  --space-4: var(--spacing-16);
+  --space-5: var(--spacing-20);
+  --space-6: var(--spacing-24);
+  --space-8: var(--spacing-32);
+  --space-10: var(--spacing-40);
+  --space-12: var(--spacing-48);
+  --space-16: var(--spacing-64);
+
+  /* Border Radii : Unified Pill Buttons (tags: 9999px, cards: 16px, inputs: 8px, buttons: 9999px) */
+  --radius-tags: 9999px;
+  --radius-badges: 9999px;
+  --radius-cards: 16px;
+  --radius-inputs: 8px;
+  --radius-buttons: 9999px;
+  --radius-images: 12px;
+
+  /* Compatibility aliases */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-3xl-2: 30px;
+  --radius-card: 12px;
+  --radius-panel: 12px;
+  --radius-input: 8px;
+  --radius-modal: 12px;
+  --radius-full: 999px;
+  --radius-full-2: 9999px;
+
+  /* =========================================================================
+     4. ELEVATION — INTERNAL LUMINESCENCE (1PX WHITE INSET GLOW)
+     ========================================================================= */
+  --shadow-subtle: rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
+  --shadow-xl: rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -6px;
+  --shadow-subtle-2: rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset;
+  --shadow-subtle-3: rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px;
+  --shadow-xl-2: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px;
+  --shadow-subtle-4: rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
+  --shadow-subtle-5: rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset;
+
+  --shadow-sm: var(--shadow-subtle);
+  --shadow-md: var(--shadow-subtle-2);
+  --shadow-lg: var(--shadow-subtle-3);
+  --shadow-glow-green: none;
+  --shadow-glow-cyan: none;
+
+  /* Layout Dimensions (Obsidian Specs) */
+  --sidebar-width: 272px;
+  --max-width: 1120px;
+  --page-max-width: 1120px;
+  --section-gap: 96px;
+  --card-padding: 24px;
+  --element-gap: 16px;
+  --header-height: 64px;
+  --bottom-nav-height: 62px;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 240ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Legacy aliases for seamless integration across all views */
+  --primary: var(--color-primary);
+  --primary-hover: var(--color-primary-strong);
   --primary-light: var(--color-primary-soft);
   --primary-border: var(--color-border);
   --accent: var(--color-accent);
@@ -67,11 +270,11 @@
   --border: var(--color-border);
   --border-subtle: var(--color-border-subtle);
   --border-hover: var(--color-border-focus);
-  --text-primary: var(--color-text);
-  --text-secondary: var(--color-text-muted);
-  --text: var(--color-text);
-  --text-muted: var(--color-text-muted);
-  --text-inverted: var(--color-text-inverted);
+  --text-primary: var(--color-bright-gray);
+  --text-secondary: var(--color-medium-gray);
+  --text: var(--color-bright-gray);
+  --text-muted: var(--color-medium-gray);
+  --text-inverted: var(--color-abyss);
   --success: var(--color-success);
   --success-bg: var(--color-success-bg);
   --success-border: var(--color-success-border);
@@ -89,107 +292,176 @@
   --info-border: var(--color-info-border);
   --info-text: var(--color-info-text);
 
-  /* Terminal Colors (Restrained Editorial Tone) */
-  --terminal-bg: #1c061e;
-  --terminal-header: #280a2b;
-  --terminal-text: #f4ede4;
-  --terminal-border: #3d1b40;
-  --terminal-hl-key: #26a27e;
-  --terminal-hl-val: #eed3ef;
-  --terminal-hl-alert: #f97066;
-  --terminal-hl-warn: #fdb022;
+  /* Card Shadows — 1px White Inset Luminescence */
+  --shadow-card: rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset;
+  --shadow-card-hover: rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset;
 
-  /* 2. Consistent Geometric Radii */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-card: 26px;
-  --radius-panel: 28px;
-  --radius-input: 12px;
-  --radius-modal: 24px;
-  --radius-full: 9999px;
-  --radius-lg: var(--radius-card);
-
-  /* 3. Subtle Flat Shadows (Surface Contrast preferred over heavy drop-shadows) */
-  --shadow-sm: 0 1px 2px rgba(28, 6, 30, 0.04);
-  --shadow-md: 0 4px 12px rgba(28, 6, 30, 0.05);
-  --shadow-lg: 0 12px 28px rgba(28, 6, 30, 0.08);
-
-  /* 4. 4px Spacing Scale */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
-
-  /* Layout dimensions */
-  --max-width: 1280px;
-  --header-height: 64px;
-  --sidebar-width: 264px;
-
-  /* Micro-transitions */
-  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-normal: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Button Theme Tokens — Solid Amethyst (#7c3aed) with White (#ffffff) text */
+  --color-primary-fill: var(--color-amethyst);
+  --color-primary-text: var(--color-white);
+  --color-btn-secondary-bg: var(--color-surface);
+  --color-btn-secondary-text: var(--color-bright-gray);
+  --color-btn-secondary-border: var(--color-graphite-border);
 }
 
-/* Dark Theme Overrides */
-[data-theme="dark"] {
-  --color-primary: #f4ede4;
-  --color-primary-strong: #c299c4;
-  --color-primary-soft: #29102c;
-  --color-primary-glow: rgba(194, 153, 196, 0.08);
+/* =========================================================================
+   5. LIGHT MODE TOKENS OVERRIDE — NEVERHACK STYLE REFERENCE
+   Theme: light — "encrypted command terminal on cold marble"
+   Near-white canvas (#f6f7fc), near-black navy type (#0a0f1f),
+   and a single electric violet (#6b2bea) activating for brand accents.
+   Hairline borders on cool gray (#e5e7eb), distinctive purple-tinted shadows (rgba(40,30,93,*)).
+   ========================================================================= */
+[data-theme="light"] {
+  /* Canonical NEVERHACK Colors */
+  --color-sovereign-ink: #0a0f1f;
+  --color-signal-white: #ffffff;
+  --color-mist-surface: #f6f7fc;
+  --color-cool-hairline: #e5e7eb;
+  --color-shadow-lichen: #d8d7e2;
+  --color-carbon-gray: #4e4e4e;
+  --color-ash-gray: #999999;
+  --color-sovereign-violet: #6b2bea;
+  --gradient-sovereign-violet: linear-gradient(rgba(107, 43, 234, 0.06) 0%, rgb(247, 248, 252) 100%);
+  --color-violet-wash: #afa9fd;
+  --color-cyber-cyan: #28d3fe;
+  --color-alert-crimson: #dc2626;
+  --gradient-alert-crimson: radial-gradient(circle at 70% 35%, rgba(220, 38, 38, 0.22) 0%, rgba(0, 0, 0, 0) 60%);
+  --color-crimson-glow: #f4baba;
+  --color-info-blue: #2563eb;
 
-  --color-accent: #229975;
-  --color-accent-soft: #0a2e22;
-  --color-accent-hover: #29b88d;
+  /* Color mappings for Twingate/NEVERHACK parity */
+  --color-void-black: #f6f7fc;
+  --color-obsidian: #ffffff;
+  --color-carbon: #f6f7fc;
+  --color-graphite: #ffffff;
+  --color-slate: #f6f7fc;
+  --color-ash: #e5e7eb;
+  --color-steel: #d8d7e2;
+  --color-fog: #4e4e4e;
+  --color-smoke: #999999;
+  --color-cloud: #4e4e4e;
+  --color-silver: #4e4e4e;
+  --color-bone: #999999;
+  --color-paper-white: #0a0f1f;
 
-  --color-background: #120313;
-  --color-surface: #1d0720;
-  --color-surface-soft: #270d2b;
-  --color-surface-hover: #331338;
+  --color-signal-violet: #6b2bea;
+  --color-live-wire: #6b2bea;
+  --color-circuit-teal: #059669;
 
-  --color-text: #f4ede4;
-  --color-text-muted: #aa9eaa;
-  --color-text-subtle: #796e79;
-  --color-text-inverted: #120313;
+  /* Surfaces */
+  --surface-void: #f6f7fc;
+  --surface-obsidian: #ffffff;
+  --surface-carbon: #f6f7fc;
+  --surface-graphite: #ffffff;
+  --surface-slate: #f6f7fc;
+  --surface-page-canvas: #f6f7fc;
+  --surface-card-surface: #ffffff;
+  --surface-nested-surface: #f6f7fc;
+  --surface-tinted-wash: #afa9fd;
 
-  --color-border: #3b173e;
-  --color-border-subtle: #2d1030;
-  --color-border-focus: #c299c4;
+  /* Semantic UI Mappings */
+  --color-background: #f6f7fc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f6f7fc;
+  --color-surface-hover: #eceef5;
+  --color-surface-glass: rgba(255, 255, 255, 0.94);
 
-  --color-success: #229975;
-  --color-success-bg: #0a2e22;
-  --color-success-border: #145942;
-  --color-success-text: #96dec7;
+  --color-border: #e5e7eb;
+  --color-border-subtle: #f0f2f6;
+  --color-border-focus: #6b2bea;
 
-  --color-warning: #e0962b;
-  --color-warning-bg: #382006;
-  --color-warning-border: #6d410f;
-  --color-warning-text: #fcd9a4;
+  /* Brand Accents — Sovereign Violet Primary in Light Mode */
+  --color-primary: #6b2bea;
+  --color-primary-strong: #5922c9;
+  --color-primary-soft: rgba(107, 43, 234, 0.1);
+  --color-primary-glow: rgba(107, 43, 234, 0.25);
+  --color-primary-fill: #6b2bea;
+  --color-primary-text: #ffffff;
 
-  --color-danger: #e04f43;
-  --color-danger-bg: #381210;
-  --color-danger-border: #6d2420;
-  --color-danger-text: #f8a8a2;
+  --color-accent: #6b2bea;
+  --color-accent-soft: rgba(107, 43, 234, 0.1);
+  --color-accent-hover: #5922c9;
+  --color-accent-glow: rgba(107, 43, 234, 0.25);
 
-  --color-info: #c299c4;
-  --color-info-bg: #2d1230;
-  --color-info-border: #522457;
-  --color-info-text: #eed6ef;
+  --color-circuit: #28d3fe;
 
-  --terminal-bg: #0d020e;
-  --terminal-header: #1a061c;
-  --terminal-text: #f4ede4;
-  --terminal-border: #331136;
+  /* Typography Colors */
+  --color-text: #4e4e4e;
+  --color-text-emphasis: #0a0f1f;
+  --color-text-muted: #4e4e4e;
+  --color-text-subtle: #999999;
+  --color-text-inverted: #ffffff;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.4);
+  /* Semantic Alerts */
+  --color-success: #059669;
+  --color-success-bg: rgba(5, 150, 105, 0.08);
+  --color-success-border: rgba(5, 150, 105, 0.25);
+  --color-success-text: #059669;
+
+  --color-warning: #d97706;
+  --color-warning-bg: rgba(217, 119, 6, 0.08);
+  --color-warning-border: rgba(217, 119, 6, 0.25);
+  --color-warning-text: #b45309;
+
+  --color-danger: #dc2626;
+  --color-danger-bg: rgba(220, 38, 38, 0.08);
+  --color-danger-border: rgba(220, 38, 38, 0.25);
+  --color-danger-text: #dc2626;
+
+  --color-info: #2563eb;
+  --color-info-bg: rgba(37, 99, 235, 0.08);
+  --color-info-border: rgba(37, 99, 235, 0.25);
+  --color-info-text: #2563eb;
+
+  /* Radii — NEVERHACK Specifications */
+  --radius-cards: 14px;
+  --radius-card: 14px;
+  --radius-buttons: 9999px;
+  --radius-badges: 9999px;
+  --radius-nav-pills: 18px;
+  --radius-inner-cards: 10px;
+  --radius-small-elements: 6px;
+
+  /* NEVERHACK Signature Purple-Tinted Shadow System */
+  --shadow-subtle: rgba(0, 0, 0, 0.4) 0px 0px 1px 0px, rgba(0, 0, 0, 0.08) 0px 4px 8px 0px;
+  --shadow-subtle-2: rgb(235, 232, 228) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px, rgba(0, 0, 0, 0.04) 0px 4px 4px 0px;
+  --shadow-subtle-3: rgba(40, 30, 93, 0.06) 0px 1px 2px 0px;
+  --shadow-xl: rgba(40, 30, 93, 0.25) 0px 30px 45px -30px, rgba(0, 0, 0, 0.1) 0px 18px 36px -18px;
+  --shadow-md: rgba(40, 30, 93, 0.04) 0px 4px 12px -4px, rgba(0, 0, 0, 0.03) 0px 1px 2px 0px;
+  --shadow-subtle-4: rgba(0, 0, 0, 0.06) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 1px 2px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px;
+  --shadow-subtle-5: rgb(235, 232, 228) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.4) 0px 0px 1px 0px, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px, rgba(0, 0, 0, 0.04) 0px 4px 4px 0px;
+  --shadow-xl-2: rgba(40, 30, 93, 0.18) 0px 50px 100px -20px, rgba(40, 30, 93, 0.12) 0px 30px 60px -30px, rgba(10, 15, 31, 0.08) 0px 8px 24px -8px;
+  --shadow-lg: rgba(220, 38, 38, 0.32) 0px 12px 24px -10px, rgba(0, 0, 0, 0.06) 0px 2px 4px 0px;
+
+  /* Card and Hover Shadows */
+  --shadow-card: rgba(40, 30, 93, 0.04) 0px 4px 12px -4px, rgba(0, 0, 0, 0.03) 0px 1px 2px 0px;
+  --shadow-card-hover: rgba(40, 30, 93, 0.09) 0px 8px 24px -4px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px;
+
+  /* Button Fills in Light Mode (NEVERHACK) */
+  --color-primary-fill: #6b2bea;
+  --color-primary-text: #ffffff;
+  --color-btn-secondary-bg: #ffffff;
+  --color-btn-secondary-text: #0a0f1f;
+  --color-btn-secondary-border: #e5e7eb;
+
+  /* Terminal in Light Mode — Encrypted command terminal on cold marble */
+  --terminal-bg: #0a0f1f;
+  --terminal-header: #141a2e;
+  --terminal-text: #e5e7eb;
+  --terminal-border: #28304a;
+
+  /* Legacy Aliases for Complete View Coverage */
+  --bg: #f6f7fc;
+  --background: #f6f7fc;
+  --surface: #ffffff;
+  --surface-elevated: #f6f7fc;
+  --surface-hover: #eceef5;
+  --border: #e5e7eb;
+  --border-subtle: #f0f2f6;
+  --border-hover: #6b2bea;
+  --text-primary: #0a0f1f;
+  --text-secondary: #4e4e4e;
+  --text: #4e4e4e;
+  --text-muted: #4e4e4e;
+  --text-inverted: #ffffff;
 }

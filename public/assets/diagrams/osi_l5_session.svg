@@ -1,0 +1,54 @@
+<svg viewBox="0 0 880 340" width="880" height="340" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <rect x="0" y="0" width="880" height="340" fill="#ffffff" />
+  
+  <!-- Header Title -->
+  <rect x="20" y="15" width="840" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="440" y="41" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">
+    Peran Layer 5 (Session): Pengendalian Dialog Sesi dan Sinkronisasi Titik Pemeriksaan (Checkpoint)
+  </text>
+
+  <!-- Klien (Kiri) -->
+  <g transform="translate(40, 75)">
+    <rect x="0" y="0" width="180" height="70" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="90" y="30" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">Aplikasi Klien</text>
+    <text x="90" y="48" font-size="11" fill="#475569" text-anchor="middle">Session ID: #SESS-9021</text>
+    <line x1="90" y1="70" x2="90" y2="315" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+  </g>
+
+  <!-- Server (Kanan) -->
+  <g transform="translate(660, 75)">
+    <rect x="0" y="0" width="180" height="70" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="90" y="30" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle">Aplikasi Server</text>
+    <text x="90" y="48" font-size="11" fill="#16a34a" text-anchor="middle">Session Active: Port 443</text>
+    <line x1="90" y1="70" x2="90" y2="315" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+  </g>
+
+  <!-- 1. Pembentukan Sesi -->
+  <g transform="translate(130, 160)">
+    <line x1="0" y1="0" x2="620" y2="0" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="180" y="-14" width="260" height="28" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="310" y="4" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">1. Membuka Sesi Percakapan (Login / Token)</text>
+  </g>
+
+  <!-- 2. Transfer Data & Checkpoint -->
+  <g transform="translate(130, 205)">
+    <line x1="620" y1="0" x2="0" y2="0" stroke="#16a34a" stroke-width="2"/>
+    <rect x="150" y="-14" width="320" height="28" rx="5" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+    <text x="310" y="4" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">2. Mengirim File 100 MB + Simpan Checkpoint (50 MB)</text>
+  </g>
+
+  <!-- 3. Gangguan & Resume -->
+  <g transform="translate(130, 250)">
+    <line x1="0" y1="0" x2="620" y2="0" stroke="#eab308" stroke-width="2" stroke-dasharray="6,3"/>
+    <rect x="120" y="-14" width="380" height="28" rx="5" fill="#fefce8" stroke="#fde047" stroke-width="1"/>
+    <text x="310" y="4" font-size="11" font-weight="700" fill="#854d0e" text-anchor="middle">3. Jaringan Terputus? Dilanjutkan dari Checkpoint 50 MB (Tidak dari 0!)</text>
+  </g>
+
+  <!-- 4. Penutupan Sesi -->
+  <g transform="translate(130, 295)">
+    <line x1="0" y1="0" x2="620" y2="0" stroke="#64748b" stroke-width="2"/>
+    <rect x="200" y="-14" width="220" height="28" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="310" y="4" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">4. Menutup Sesi Komunikasi (Logout / Selesai)</text>
+  </g>
+</svg>
+

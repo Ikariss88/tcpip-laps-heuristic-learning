@@ -8,19 +8,26 @@ import { PostTestEngine } from '../modules/assessment/posttestEngine.js';
 import { createQuizCard } from '../components/QuizCard.js';
 import { showToast } from '../components/Toast.js';
 import { router } from '../app/router.js';
+import { attachPageAntiCheatGuard } from '../utils/antiCheat.js';
 
 export function createPostTestPage() {
   const container = createElement('div', { className: 'posttest-page page-container' });
+  attachPageAntiCheatGuard(container, {
+    pageContext: '/posttest',
+    pageLabel: 'Post-Test Evaluasi Akhir TCP/IP & Wireshark',
+    blockSelection: true,
+    monitorTabSwitch: true
+  });
   const engine = new PostTestEngine();
   const questions = engine.getQuestions();
 
   const header = createElement('div', {
     className: 'assessment-header card',
     children: [
-      createElement('span', { className: 'badge badge-primary', text: 'Tahap Evaluasi Akhir' }),
-      createElement('h1', { text: 'Post-Test: Evaluasi Akhir Kemampuan Berpikir Kritis' }),
+      createElement('span', { className: 'badge badge-primary', text: 'Tahap Evaluasi Akhir • SMK X TJKT 2' }),
+      createElement('h1', { text: 'Post-Test: Evaluasi Akhir Berpikir Kritis TCP/IP & Forensik Wireshark' }),
       createElement('p', {
-        text: 'Kerjakan 12 butir pertanyaan evaluatif berikut secara teliti setelah menyelesaikan seluruh kegiatan pembelajaran (Pertemuan 1 hingga 4). Analisislah bukti log dan skenario sebelum memilih.'
+        text: 'Kerjakan 12 butir pertanyaan evaluatif (A–E) berikut secara teliti setelah menyelesaikan Modul 1 hingga Modul 3 dan Tantangan CTF. Urutan soal dan opsi jawaban diacak per siswa, serta perpindahan tab dicatat ke sistem guru.'
       })
     ]
   });

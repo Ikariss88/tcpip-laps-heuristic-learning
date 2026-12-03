@@ -367,9 +367,9 @@ Contact payment-desk@secure-decrypt.test with ID #SMK-LOCK-991`
         question: "[LAPS: Melaksanakan & Triase] Bagaimana Anda mengklasifikasikan insiden ini pada dashboard SOC?",
         type: "single_choice",
         options: [
-          { id: "a", text: "True Positive — Upaya perusakan pemulihan sistem (T1490) terkonfirmasi secara pasti" },
-          { id: "b", text: "False Positive — Ini adalah rutinitas defragmentasi harddisk" },
-          { id: "c", text: "Need More Evidence — Belum ada tanda-tanda ancaman sama sekali" },
+          { id: "a", text: "True Positive: Upaya perusakan pemulihan sistem (T1490) terkonfirmasi secara pasti" },
+          { id: "b", text: "False Positive: Ini adalah rutinitas defragmentasi harddisk" },
+          { id: "c", text: "Need More Evidence: Belum ada tanda-tanda ancaman sama sekali" },
           { id: "d", text: "Normal User Error" }
         ],
         correctAnswer: "a",

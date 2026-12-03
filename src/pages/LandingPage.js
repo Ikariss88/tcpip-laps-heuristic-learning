@@ -63,8 +63,7 @@ export function createLandingPage() {
               createElement('button', {
                 className: 'btn btn-primary btn-lg',
                 children: [
-                  createElement('span', { text: hasIdentity ? 'Lanjutkan Pembelajaran' : 'Mulai Pembelajaran' }),
-                  createElement('span', { html: icons.arrowRight || '→' })
+                  createElement('span', { text: hasIdentity ? 'Lanjutkan Pembelajaran' : 'Mulai Pembelajaran' })
                 ],
                 events: {
                   click: () => {
@@ -297,7 +296,7 @@ export function createLandingPage() {
           },
           {
             badge: 'PERTEMUAN 01',
-            title: 'Memahami Masalah — Sensor IDS & Baseline Jaringan',
+            title: 'Memahami Masalah: Sensor IDS & Baseline Jaringan',
             objective: 'Menganalisis perbedaan NIDS vs HIDS, topologi penempatan sensor (SPAN port vs TAP), dan ekstraksi bukti log mentah.',
             activity: 'Inspeksi Paket Jaringan & Identifikasi Anomali',
             duration: '25 Menit',
@@ -305,7 +304,7 @@ export function createLandingPage() {
           },
           {
             badge: 'PERTEMUAN 02',
-            title: 'Merencanakan Solusi — Strategi Deteksi & Rule IDS',
+            title: 'Merencanakan Solusi: Strategi Deteksi & Rule IDS',
             objective: 'Membandingkan pendekatan deteksi, memahami sintaks rule Snort/Suricata, dan menyusun hipotesis pertahanan teruji.',
             activity: 'Rekayasa Rule & Perumusan Hipotesis',
             duration: '25 Menit',
@@ -313,7 +312,7 @@ export function createLandingPage() {
           },
           {
             badge: 'PERTEMUAN 03',
-            title: 'Melaksanakan Rencana — SOC Alert Triage Console',
+            title: 'Melaksanakan Rencana: SOC Alert Triage Console',
             objective: 'Mengevaluasi alert keamanan nyata dalam 7 konteks industri: menentukan True Positive, False Positive, atau Need More Evidence.',
             activity: 'Triase Alert Real-Case & Korelasi Multi-Evidence',
             duration: '30 Menit',
@@ -321,7 +320,7 @@ export function createLandingPage() {
           },
           {
             badge: 'PERTEMUAN 04',
-            title: 'Meninjau Kembali — Blue-Team CTF & Mitigasi',
+            title: 'Meninjau Kembali: Blue-Team CTF & Mitigasi',
             objective: 'Menginvestigasi insiden keamanan multi-timestamp, membuktikan temuan dengan security flag, serta menyusun mitigasi pertahanan.',
             activity: 'Investigasi Terminal Terpandu & Refleksi Metakognisi',
             duration: '35 Menit',
@@ -353,7 +352,7 @@ export function createLandingPage() {
                 createElement('span', { className: 'step-activity-tag', text: step.activity }),
                 createElement('button', {
                   className: 'btn btn-outline btn-sm',
-                  text: 'Buka Modul →',
+                  text: 'Buka Modul',
                   events: {
                     click: () => router.navigate(step.route)
                   }
@@ -700,7 +699,7 @@ function createProductPreviewViewer() {
                 className: 'card',
                 children: [
                   createElement('span', { className: 'badge badge-success', text: 'TAHAP 01: SELESAI' }),
-                  createElement('h5', { text: 'Memahami Masalah — Sensor IDS' }),
+                  createElement('h5', { text: 'Memahami Masalah: Sensor IDS' }),
                   createElement('p', { className: 'text-caption', text: 'Nilai Analisis: 100% • Waktu: 22 Menit' })
                 ]
               }),
@@ -708,7 +707,7 @@ function createProductPreviewViewer() {
                 className: 'card',
                 children: [
                   createElement('span', { className: 'badge badge-primary', text: 'TAHAP 02: AKTIF' }),
-                  createElement('h5', { text: 'Merencanakan Solusi — Rule Snort' }),
+                  createElement('h5', { text: 'Merencanakan Solusi: Rule Snort' }),
                   createElement('p', { className: 'text-caption', text: 'Progres Investigasi: 65% Selesai' })
                 ]
               })

@@ -74,7 +74,13 @@ export function createElement(tag, attributes = {}, ...children) {
   // 7. Inner attributes map: attributes: { role: 'main', tabindex: '-1' }
   if (innerAttrs && typeof innerAttrs === 'object') {
     for (const [attrName, attrValue] of Object.entries(innerAttrs)) {
-      if (attrValue !== null && attrValue !== undefined) {
+      if (typeof attrValue === 'boolean') {
+        if (attrValue) {
+          element.setAttribute(attrName, '');
+        } else {
+          element.removeAttribute(attrName);
+        }
+      } else if (attrValue !== null && attrValue !== undefined) {
         element.setAttribute(attrName, String(attrValue));
       }
     }

@@ -64,7 +64,7 @@ export function validateFlag(userInput, challengeOrId = null, options = {}) {
       attemptsUsed,
       attemptsRemaining,
       lockedOut: attemptsRemaining <= 0,
-      message: 'FLAG NOT VALID — Format flag tidak valid. Gunakan format standar: FLAG{...}',
+      message: 'FLAG NOT VALID: Format flag tidak valid. Gunakan format standar: FLAG{...}',
       feedback: 'Format flag tidak valid. Pastikan format menggunakan FLAG{NAMA_FLAG}.'
     };
   }
@@ -111,8 +111,8 @@ export function validateFlag(userInput, challengeOrId = null, options = {}) {
       attemptsUsed,
       attemptsRemaining,
       lockedOut: false,
-      message: 'FLAG ACCEPTED — Verifikasi investigasi insiden berhasil dikonfirmasi!',
-      feedback: 'FLAG ACCEPTED — Verifikasi investigasi insiden berhasil dikonfirmasi!'
+      message: 'FLAG ACCEPTED: Verifikasi investigasi insiden berhasil dikonfirmasi!',
+      feedback: 'FLAG ACCEPTED: Verifikasi investigasi insiden berhasil dikonfirmasi!'
     };
   }
 
@@ -122,7 +122,7 @@ export function validateFlag(userInput, challengeOrId = null, options = {}) {
     attemptsUsed,
     attemptsRemaining,
     lockedOut: attemptsRemaining <= 0,
-    message: 'FLAG NOT VALID — Cermati kembali korelasi bukti log dan petunjuk investigasi.',
+    message: 'FLAG NOT VALID: Cermati kembali korelasi bukti log dan petunjuk investigasi.',
     feedback: 'Flag belum tepat. Periksa kembali IOC dan timeline investigasi.'
   };
 }

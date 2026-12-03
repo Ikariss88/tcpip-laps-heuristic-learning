@@ -1,0 +1,109 @@
+<svg viewBox="0 0 860 520" width="860" height="520" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff" />
+  
+  <!-- Header Title -->
+  <rect x="20" y="15" width="820" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="430" y="41" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Prinsip Kerja Kriptografi Asimetris: Pasangan Public Key dan Private Key</text>
+
+  <!-- Kolom 1: Pengirim (Bob) - Enkripsi -->
+  <g transform="translate(30, 75)">
+    <rect x="0" y="0" width="230" height="340" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="230" height="38" rx="10" fill="#3b82f6"/>
+    <text x="115" y="24" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Pengirim (Bob)</text>
+
+    <!-- Plaintext -->
+    <rect x="15" y="50" width="200" height="60" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="25" y="70" font-size="11" font-weight="700" fill="#1e3a8a">1. Plaintext Asli:</text>
+    <text x="25" y="92" font-size="12" font-family="monospace" fill="#0f172a">"Halo Alice!"</text>
+
+    <!-- Proses Enkripsi dengan Public Key -->
+    <g transform="translate(15, 125)">
+      <rect x="0" y="0" width="200" height="120" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+      <rect x="12" y="12" width="30" height="24" rx="4" fill="#2563eb"/>
+      <text x="27" y="28" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">🔒</text>
+      <text x="50" y="28" font-size="12" font-weight="700" fill="#1e40af">Proses Enkripsi</text>
+      
+      <line x1="12" y1="42" x2="188" y2="42" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="12" y="60" font-size="11" font-weight="600" fill="#1e3a8a">Kunci yang Dipakai:</text>
+      <rect x="12" y="68" width="176" height="24" rx="4" fill="#ffffff" stroke="#3b82f6"/>
+      <text x="100" y="84" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">Kunci Publik Alice (Public Key)</text>
+      <text x="100" y="106" font-size="9" fill="#475569" text-anchor="middle">Boleh diketahui siapa pun</text>
+    </g>
+
+    <!-- Hasil Enkripsi -->
+    <rect x="15" y="260" width="200" height="65" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="25" y="280" font-size="11" font-weight="700" fill="#0f172a">2. Ciphertext Terbentuk:</text>
+    <text x="25" y="302" font-size="11" font-family="monospace" fill="#64748b">8F2B 9D44 E03C...</text>
+  </g>
+
+  <!-- Kolom 2: Internet Terbuka & Jalur Transmisi (Tengah) -->
+  <g transform="translate(290, 110)">
+    <rect x="0" y="0" width="280" height="270" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="140" y="28" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Saluran Publik Internet</text>
+    <text x="140" y="46" font-size="10" fill="#64748b" text-anchor="middle">Dapat Dipantau Oleh Siapa Saja</text>
+
+    <!-- Flow Arrow 1 -->
+    <line x1="-30" y1="180" x2="20" y2="180" stroke="#2563eb" stroke-width="2.5"/>
+    <polygon points="18,175 28,180 18,185" fill="#2563eb"/>
+
+    <!-- Paket Data Ciphertext -->
+    <g transform="translate(25, 70)">
+      <rect x="0" y="0" width="230" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="15" y="12" width="200" height="22" rx="4" fill="#f1f5f9"/>
+      <text x="115" y="27" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">Paket Data Terenkripsi (Ciphertext)</text>
+      
+      <text x="15" y="52" font-size="12" font-family="monospace" fill="#0f172a">8F2B 9D44 E03C 7A19</text>
+      <text x="15" y="72" font-size="10" fill="#64748b">Penyadap hanya melihat teks acak</text>
+    </g>
+
+    <!-- Callout Aman -->
+    <rect x="25" y="175" width="230" height="75" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="35" y="196" font-size="11" font-weight="700" fill="#15803d">Perlindungan Kerahasiaan:</text>
+    <text x="35" y="214" font-size="10" fill="#166534">Meskipun paket disadap di internet,</text>
+    <text x="35" y="228" font-size="10" fill="#166534">data mustahil dibaca tanpa Private Key</text>
+    <text x="35" y="242" font-size="10" fill="#166534">yang disimpan rahasia oleh Alice.</text>
+
+    <!-- Flow Arrow 2 -->
+    <line x1="260" y1="180" x2="310" y2="180" stroke="#16a34a" stroke-width="2.5"/>
+    <polygon points="308,175 318,180 308,185" fill="#16a34a"/>
+  </g>
+
+  <!-- Kolom 3: Penerima (Alice) - Dekripsi -->
+  <g transform="translate(600, 75)">
+    <rect x="0" y="0" width="230" height="340" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="0" y="0" width="230" height="38" rx="10" fill="#16a34a"/>
+    <text x="115" y="24" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Penerima (Alice)</text>
+
+    <!-- Ciphertext Diterima -->
+    <rect x="15" y="50" width="200" height="60" rx="6" fill="#ffffff" stroke="#bbf7d0"/>
+    <text x="25" y="70" font-size="11" font-weight="700" fill="#14532d">3. Ciphertext Diterima:</text>
+    <text x="25" y="92" font-size="11" font-family="monospace" fill="#64748b">8F2B 9D44 E03C...</text>
+
+    <!-- Proses Dekripsi dengan Private Key -->
+    <g transform="translate(15, 125)">
+      <rect x="0" y="0" width="200" height="120" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+      <rect x="12" y="12" width="30" height="24" rx="4" fill="#16a34a"/>
+      <text x="27" y="28" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">🔓</text>
+      <text x="50" y="28" font-size="12" font-weight="700" fill="#14532d">Proses Dekripsi</text>
+      
+      <line x1="12" y1="42" x2="188" y2="42" stroke="#bbf7d0" stroke-width="1"/>
+      <text x="12" y="60" font-size="11" font-weight="600" fill="#14532d">Kunci yang Dipakai:</text>
+      <rect x="12" y="68" width="176" height="24" rx="4" fill="#ffffff" stroke="#16a34a"/>
+      <text x="100" y="84" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">Kunci Privat Alice (Private Key)</text>
+      <text x="100" y="106" font-size="9" fill="#166534" text-anchor="middle">Tersimpan rahasia di komputer Alice</text>
+    </g>
+
+    <!-- Plaintext Terbaca -->
+    <rect x="15" y="260" width="200" height="65" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+    <text x="25" y="280" font-size="11" font-weight="700" fill="#15803d">4. Plaintext Asli Terbaca:</text>
+    <text x="25" y="302" font-size="12" font-family="monospace" font-weight="700" fill="#0f172a">"Halo Alice!"</text>
+  </g>
+
+  <!-- Status Bar Kesimpulan (Bawah) -->
+  <g transform="translate(30, 435)">
+    <rect x="0" y="0" width="800" height="75" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="20" y="26" font-size="12" font-weight="700" fill="#0f172a">Aturan Emas Kriptografi Asimetris (Public &amp; Private Key):</text>
+    <text x="20" y="46" font-size="11" fill="#475569">1. <tspan font-weight="600" fill="#2563eb">Public Key:</tspan> Bebas dibagikan ke seluruh dunia untuk <tspan font-weight="600">mengunci (enkripsi)</tspan> data yang ditujukan kepada pemilik kunci.</text>
+    <text x="20" y="64" font-size="11" fill="#475569">2. <tspan font-weight="600" fill="#16a34a">Private Key:</tspan> Wajib disimpan secara rahasia dan hanya satu-satunya kunci yang dapat <tspan font-weight="600">membuka (dekripsi)</tspan> data tersebut.</text>
+  </g>
+</svg>

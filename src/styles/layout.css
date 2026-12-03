@@ -1,7 +1,18 @@
 /**
- * Application Layout & Shell System
- * Editorial grid, generous whitespace, surface contrast, responsive breakpoints.
+ * Application Layout & Seamless Sidebar Shell
  */
+
+body {
+  background-color: var(--color-background);
+  background-image: radial-gradient(#1E293B 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-theme="light"] body {
+  background-color: #f6f7fc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
 
 .app-root {
   min-height: 100vh;
@@ -13,25 +24,88 @@
   transition: background-color var(--transition-normal);
 }
 
+/* Floating Theme Button on Unauthenticated Login Pages */
+.floating-theme-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  box-shadow: none !important;
+}
+
+.floating-theme-toggle:hover,
+.floating-theme-toggle:focus-visible {
+  border-color: #8b5cf6;
+  color: var(--color-text-emphasis);
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .floating-theme-toggle {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .floating-theme-toggle:hover,
+[data-theme="light"] .floating-theme-toggle:focus-visible {
+  background-color: #ffffff;
+  border-color: #6b2bea;
+  color: #6b2bea;
+  box-shadow: none !important;
+}
+
+/* Main Body Shell */
 .app-body {
   display: flex;
   flex: 1;
   width: 100%;
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem 1.5rem;
-  gap: 2rem;
-  align-items: flex-start;
+  min-height: 100vh;
   box-sizing: border-box;
 }
 
+.app-body.with-sidebar {
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  max-width: none;
+}
+
+.app-body.with-sidebar .app-main {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 2rem 4rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
 .app-body.no-sidebar {
-  max-width: 1080px;
   justify-content: center;
+  align-items: stretch;
+  padding: 0;
+  max-width: none;
 }
 
 .app-body.no-sidebar .app-sidebar {
   display: none !important;
+}
+
+.app-body.no-sidebar .app-main {
+  width: 100%;
+  padding: 0;
 }
 
 .app-main {
@@ -39,6 +113,7 @@
   min-width: 0;
   width: 100%;
   outline: none;
+  box-sizing: border-box;
 }
 
 .page-container {
@@ -56,31 +131,31 @@
   padding: 0 1.5rem;
 }
 
-/* Meeting & Lab Layout */
-.meeting-layout {
-  display: flex;
-  gap: 2rem;
-  align-items: flex-start;
-}
-
-.meeting-main {
-  flex: 1;
-  min-width: 0;
-}
-
 /* Bottom Navigation (Mobile Only) */
 .bottom-nav {
   display: none;
 }
 
-@media (max-width: 860px) {
-  .app-body {
-    padding: 1.25rem 1rem 5.5rem 1rem;
-    gap: 1.25rem;
+@media (max-width: 1024px) {
+  .app-body.with-sidebar .app-main {
+    padding: 2rem 1.75rem 4rem 1.75rem;
   }
+}
 
+@media (max-width: 860px) {
   .app-sidebar {
     display: none !important;
+  }
+
+  .app-body.with-sidebar .app-main {
+    padding: 1.5rem 1.15rem calc(var(--bottom-nav-height) + 2rem) 1.15rem !important;
+  }
+
+  .floating-theme-toggle {
+    top: 0.85rem;
+    right: 0.85rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
   }
 
   .bottom-nav {
@@ -89,15 +164,15 @@
     bottom: 0;
     left: 0;
     right: 0;
-    height: 62px;
-    background-color: var(--color-surface);
+    height: var(--bottom-nav-height, 62px);
+    background-color: var(--color-surface-glass);
     border-top: 1px solid var(--color-border);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     z-index: 999;
     justify-content: space-around;
     align-items: center;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-card);
   }
 
   .bottom-nav-item {
@@ -118,26 +193,14 @@
     transition: color var(--transition-fast);
   }
 
+  .bottom-nav-item:hover {
+    color: var(--color-text-emphasis);
+  }
+
   .bottom-nav-item.active {
-    color: var(--color-primary-strong);
+    color: var(--color-primary);
     font-weight: 600;
   }
-
-  .bottom-nav-icon {
-    font-size: 1.15rem;
-    line-height: 1;
-  }
-}
-
-/* Presentation / Projector Mode */
-body.presentation-mode {
-  font-size: 18px;
-}
-body.presentation-mode .container {
-  max-width: 1400px;
-}
-body.presentation-mode .app-sidebar {
-  display: none !important;
 }
 
 @keyframes fadeInLayout {
@@ -145,8 +208,157 @@ body.presentation-mode .app-sidebar {
     opacity: 0;
     transform: translateY(4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Student Centered Hub Layout & Minimalist Top Navbar
+   ========================================================================== */
+.student-top-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 2rem;
+  background-color: var(--color-surface-glass, rgba(15, 23, 42, 0.85));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-subtle);
+  width: 100%;
+}
+
+[data-theme="light"] .student-top-navbar {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.student-navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.student-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.student-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.student-chip-avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.student-chip-name {
+  font-weight: 600;
+  color: var(--color-text-emphasis);
+}
+
+.student-chip-divider {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.student-chip-class {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+.student-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.student-theme-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text-emphasis);
+}
+
+.student-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.85rem;
+}
+
+/* Centered 1-Column Student Layout */
+.app-body.student-centered-shell {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.app-body.student-centered-shell .app-main {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 5rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.app-body.student-centered-shell .app-main:has(.laps-split-layout),
+.page-container:has(.laps-split-layout) {
+  max-width: 1420px;
+}
+
+@media (min-width: 1025px) {
+  .app-body.student-centered-shell .app-main:has(.laps-split-layout) {
+    padding-top: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-top-navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .student-chip-text {
+    display: none;
+  }
+
+  .student-theme-btn span {
+    display: none;
+  }
+
+  .app-body.student-centered-shell .app-main {
+    padding: 1.5rem 1rem 4rem 1rem;
   }
 }

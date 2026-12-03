@@ -288,7 +288,7 @@ export function createReviewPage() {
                 createElement('button', {
                   className: 'btn btn-primary btn-sm',
                   style: { flex: 1 },
-                  text: 'Buka Modul Lab →',
+                  text: 'Buka Modul Lab',
                   events: {
                     click: () => router.navigate(rec.path)
                   }

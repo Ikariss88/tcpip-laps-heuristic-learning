@@ -1,0 +1,106 @@
+<svg viewBox="0 0 880 490" width="880" height="490" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <rect x="0" y="0" width="880" height="490" fill="#ffffff" />
+
+  <!-- Header Title -->
+  <rect x="20" y="15" width="840" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="440" y="41" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Struktur Pesan Permintaan (Request) dan Respons (Response) Protokol HTTP</text>
+
+  <!-- Klien (Kiri) -->
+  <g transform="translate(30, 80)">
+    <rect x="0" y="0" width="160" height="290" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="15" y="15" width="40" height="30" rx="4" fill="#3b82f6"/>
+    <text x="35" y="36" font-size="16" fill="#ffffff" font-weight="bold" text-anchor="middle">WEB</text>
+    <text x="15" y="70" font-size="14" font-weight="700" fill="#1e3a8a">Klien (Browser)</text>
+    <text x="15" y="88" font-size="11" fill="#64748b">Chrome, Firefox, Edge</text>
+    
+    <line x1="15" y1="105" x2="145" y2="105" stroke="#bfdbfe" stroke-width="1"/>
+    
+    <text x="15" y="125" font-size="11" font-weight="600" fill="#1e293b">Peran Klien:</text>
+    <text x="15" y="145" font-size="11" fill="#334155">1. Membuka koneksi TCP</text>
+    <text x="15" y="165" font-size="11" fill="#334155">2. Mengirim HTTP Request</text>
+    <text x="15" y="185" font-size="11" fill="#334155">3. Menerima HTTP Response</text>
+    <text x="15" y="205" font-size="11" fill="#334155">4. Merender kode HTML,</text>
+    <text x="15" y="223" font-size="11" fill="#334155">   CSS, &amp; JavaScript</text>
+    
+    <rect x="15" y="245" width="130" height="26" rx="4" fill="#dbeafe"/>
+    <text x="80" y="262" font-size="10" font-weight="700" fill="#1d4ed8" text-anchor="middle">Port Keluar Ephemeral</text>
+  </g>
+
+  <!-- Tengah: HTTP Request (Atas) -->
+  <g transform="translate(220, 80)">
+    <rect x="0" y="0" width="440" height="135" rx="8" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="440" height="28" rx="8" fill="#3b82f6"/>
+    <text x="15" y="19" font-size="12" font-weight="700" fill="#ffffff">HTTP REQUEST MESSAGE (Klien ➔ Server)</text>
+    
+    <!-- Request Line -->
+    <text x="15" y="48" font-size="11" font-weight="700" fill="#2563eb">Request Line:</text>
+    <text x="100" y="48" font-size="11" font-family="monospace" font-weight="700" fill="#0f172a">GET /index.html HTTP/1.1</text>
+    
+    <!-- Headers -->
+    <text x="15" y="68" font-size="11" font-weight="700" fill="#64748b">Headers:</text>
+    <text x="100" y="68" font-size="10" font-family="monospace" fill="#334155">Host: www.sekolah.sch.id</text>
+    <text x="100" y="83" font-size="10" font-family="monospace" fill="#334155">User-Agent: Mozilla/5.0 (Windows NT 10.0)</text>
+    <text x="100" y="98" font-size="10" font-family="monospace" fill="#334155">Accept: text/html,application/xhtml+xml</text>
+    
+    <!-- Body -->
+    <text x="15" y="118" font-size="11" font-weight="700" fill="#64748b">Body:</text>
+    <text x="100" y="118" font-size="10" font-style="italic" fill="#94a3b8">(Kosong untuk permintaan GET / Ada isi untuk POST)</text>
+  </g>
+
+  <!-- Tengah: HTTP Response (Bawah) -->
+  <g transform="translate(220, 235)">
+    <rect x="0" y="0" width="440" height="135" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="0" y="0" width="440" height="28" rx="8" fill="#16a34a"/>
+    <text x="15" y="19" font-size="12" font-weight="700" fill="#ffffff">HTTP RESPONSE MESSAGE (Server ➔ Klien)</text>
+    
+    <!-- Status Line -->
+    <text x="15" y="48" font-size="11" font-weight="700" fill="#15803d">Status Line:</text>
+    <text x="100" y="48" font-size="11" font-family="monospace" font-weight="700" fill="#15803d">HTTP/1.1 200 OK</text>
+    
+    <!-- Headers -->
+    <text x="15" y="68" font-size="11" font-weight="700" fill="#64748b">Headers:</text>
+    <text x="100" y="68" font-size="10" font-family="monospace" fill="#334155">Content-Type: text/html; charset=UTF-8</text>
+    <text x="100" y="83" font-size="10" font-family="monospace" fill="#334155">Content-Length: 2840</text>
+    <text x="100" y="98" font-size="10" font-family="monospace" fill="#334155">Server: Apache / Nginx</text>
+    
+    <!-- Body -->
+    <text x="15" y="118" font-size="11" font-weight="700" fill="#15803d">Body:</text>
+    <text x="100" y="118" font-size="10" font-family="monospace" fill="#065f46">&lt;html&gt;&lt;head&gt;&lt;title&gt;Sekolah&lt;/title&gt;...&lt;/html&gt;</text>
+  </g>
+
+  <!-- Server Web (Kanan) -->
+  <g transform="translate(690, 80)">
+    <rect x="0" y="0" width="160" height="290" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <rect x="15" y="15" width="40" height="30" rx="4" fill="#16a34a"/>
+    <text x="35" y="36" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">SRV</text>
+    <text x="15" y="70" font-size="14" font-weight="700" fill="#14532d">Web Server</text>
+    <text x="15" y="88" font-size="11" fill="#64748b">Nginx, Apache, IIS</text>
+    
+    <line x1="15" y1="105" x2="145" y2="105" stroke="#bbf7d0" stroke-width="1"/>
+    
+    <text x="15" y="125" font-size="11" font-weight="600" fill="#1e293b">Peran Server:</text>
+    <text x="15" y="145" font-size="11" fill="#334155">1. Menyimak pada port</text>
+    <text x="15" y="165" font-size="11" fill="#334155">2. Menguraikan URL &amp; path</text>
+    <text x="15" y="185" font-size="11" fill="#334155">3. Membaca file HTML</text>
+    <text x="15" y="205" font-size="11" fill="#334155">4. Membuat kode status</text>
+    <text x="15" y="223" font-size="11" fill="#334155">   (200 OK, 404, dll)</text>
+    
+    <rect x="15" y="245" width="130" height="26" rx="4" fill="#dcfce7"/>
+    <text x="80" y="262" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">Port 80 / Port 443</text>
+  </g>
+
+  <!-- Panah Alur -->
+  <path d="M 190,140 L 220,140" fill="none" stroke="#3b82f6" stroke-width="3"/>
+  <path d="M 660,140 L 690,140" fill="none" stroke="#3b82f6" stroke-width="3"/>
+  
+  <path d="M 690,300 L 660,300" fill="none" stroke="#16a34a" stroke-width="3"/>
+  <path d="M 220,300 L 190,300" fill="none" stroke="#16a34a" stroke-width="3"/>
+
+  <!-- Footer Penjelasan Kode Status -->
+  <g transform="translate(30, 390)">
+    <rect x="0" y="0" width="820" height="75" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="20" y="22" font-size="11" font-weight="700" fill="#0f172a">Kategori Kode Status HTTP:</text>
+    <text x="20" y="40" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#16a34a">2xx (Sukses):</tspan> 200 OK, 201 Created | <tspan font-weight="bold" fill="#2563eb">3xx (Pengalihan):</tspan> 301 Moved Permanently, 304 Not Modified</text>
+    <text x="20" y="58" font-size="11" fill="#334155"><tspan font-weight="bold" fill="#dc2626">4xx (Error Klien):</tspan> 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found | <tspan font-weight="bold" fill="#7c3aed">5xx (Error Server):</tspan> 500 Internal Server Error, 503 Unavailable</text>
+  </g>
+</svg>

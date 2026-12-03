@@ -85,7 +85,7 @@ export function submitFlag(inputString, challengeId = null, options = {}) {
       alreadySolved: true,
       attemptsUsed: currentAttempts,
       attemptsRemaining: Math.max(0, maxAttempts - currentAttempts),
-      message: 'FLAG ACCEPTED — Kasus ini sudah terselesaikan sebelumnya.',
+      message: 'FLAG ACCEPTED: Kasus ini sudah terselesaikan sebelumnya.',
       feedback: 'Kasus investigasi ini sudah terselesaikan.'
     };
   }

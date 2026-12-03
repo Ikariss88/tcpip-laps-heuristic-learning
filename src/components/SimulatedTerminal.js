@@ -108,7 +108,7 @@ Daftar perintah yang didukung:
     } else if (main === 'clear') {
       screen.innerHTML = '';
     } else if (main === 'whoami') {
-      appendOutput('student (Junior SOC Analyst - Lab Session)');
+      appendOutput('siswa (Kelas X TJKT 2 - Praktik Analisis Jaringan)');
     } else if (main === 'cat') {
       if (parts[1] === 'auth.log') {
         appendOutput(initialLogs.map(l => escapeHtml(l)).join('<br>'));

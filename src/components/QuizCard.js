@@ -1,10 +1,13 @@
 /**
  * Quiz Card Component
  * Displays a single question, its evidence/context, options, and handles user answer selection.
+ * Options displayed with circular radio-style indicators for better visual clarity.
  */
 
 import { createElement } from '../utils/dom.js';
 import { createFeedbackPanel } from './FeedbackPanel.js';
+
+const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 export function createQuizCard({ question, selectedAnswer, isLocked, feedback, onSelectOption, onSubmitAnswer }) {
   const container = createElement('div', {
@@ -45,30 +48,52 @@ export function createQuizCard({ question, selectedAnswer, isLocked, feedback, o
     questionBody.appendChild(evidenceBox);
   }
 
+  // Options list with radio-circle style
   const optionsList = createElement('div', { className: 'quiz-options-list' });
 
-  question.options.forEach(opt => {
+  question.options.forEach((opt, idx) => {
     const isSelected = selectedAnswer === opt.id;
-    let optClass = 'quiz-option-btn';
-    if (isSelected) optClass += ' option-selected';
+    const label = OPTION_LABELS[idx] || opt.id.toUpperCase();
+
+    let optClass = 'quiz-option-item';
+    if (isSelected) optClass += ' quiz-option-selected';
+
+    let circleClass = 'quiz-option-circle';
+    let iconHtml = '';
 
     if (isLocked) {
       if (opt.id === question.correctAnswer) {
-        optClass += ' option-correct';
+        optClass += ' quiz-option-correct';
+        circleClass += ' circle-correct';
+        iconHtml = '✓';
       } else if (isSelected && !feedback?.isCorrect) {
-        optClass += ' option-wrong';
+        optClass += ' quiz-option-wrong';
+        circleClass += ' circle-wrong';
+        iconHtml = '✗';
+      } else {
+        circleClass += ' circle-neutral';
+        iconHtml = label;
       }
+    } else {
+      if (isSelected) {
+        circleClass += ' circle-selected';
+      }
+      iconHtml = label;
     }
 
-    const btn = createElement('button', {
+    const circle = createElement('div', {
+      className: circleClass,
+      html: iconHtml
+    });
+
+    const optionTextEl = createElement('span', {
+      className: 'quiz-option-text',
+      text: opt.text
+    });
+
+    const optionEl = createElement('div', {
       className: optClass,
-      attributes: {
-        disabled: isLocked ? 'true' : null
-      },
-      children: [
-        createElement('span', { className: 'option-letter', text: opt.id.toUpperCase() }),
-        createElement('span', { className: 'option-text', text: opt.text })
-      ],
+      children: [circle, optionTextEl],
       events: {
         click: () => {
           if (!isLocked && onSelectOption) {
@@ -78,7 +103,11 @@ export function createQuizCard({ question, selectedAnswer, isLocked, feedback, o
       }
     });
 
-    optionsList.appendChild(btn);
+    if (isLocked) {
+      optionEl.style.cursor = 'default';
+    }
+
+    optionsList.appendChild(optionEl);
   });
 
   container.appendChild(header);

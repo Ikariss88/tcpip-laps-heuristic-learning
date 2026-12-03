@@ -1,19 +1,26 @@
 {
   "name": "ids-learning-lab",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "Interactive Cybersecurity Learning Platform based on LAPS-Heuristik for Vocational High School (SMK TJKT)",
+  "description": "Media Pembelajaran Interaktif Fundamental Networking & IDS Berbasis LAPS-Heuristik untuk Siswa SMK TJKT",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently -k -p \"[{name}]\" -n \"client,api\" -c \"cyan,green\" \"vite\" \"node server/index.js\"",
+    "dev:client": "vite",
+    "start": "node server/index.js",
+    "server": "node server/index.js",
+    "dev:full": "concurrently -k -p \"[{name}]\" -n \"client,api\" -c \"cyan,green\" \"vite\" \"node server/index.js\"",
     "build": "vite build",
     "preview": "vite preview",
+    "seed": "node server/seed.js",
+    "db:setup": "echo 'Import database/schema.sql ke MySQL, lalu jalankan: npm run seed'",
     "test": "node --test tests/*.test.js",
     "lint": "node scripts/auditSyntax.js"
   },
   "keywords": [
     "cybersecurity",
     "ids",
+    "networking",
     "laps-heuristik",
     "educational-technology",
     "critical-thinking",
@@ -21,7 +28,18 @@
   ],
   "author": "Undergraduate Thesis Researcher - Computer Science Education",
   "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "docx": "^9.9.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.12.0"
+  },
   "devDependencies": {
+    "concurrently": "^9.2.4",
+    "playwright": "^1.64.1",
     "vite": "^6.2.0"
   }
 }

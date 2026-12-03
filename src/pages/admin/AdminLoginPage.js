@@ -1,78 +1,82 @@
 /**
  * Admin Login Page
- * Route: /admin/login
- * Professional, minimal, secure authentication experience with BrandLogo primary lockup.
- * Zero emojis, clean vector icons.
+ * Clean heading with TCP/IP LAB Brand Header, Password Visibility Toggle, and No CSV Mention.
  */
 
 import { createElement } from '../../utils/dom.js';
+import { api } from '../../api/client.js';
 import { router } from '../../app/router.js';
-import { loginAdmin, isAuthenticatedAdmin } from '../../modules/admin/adminAuth.js';
+import { sessionState } from '../../main.js';
 import { createBrandLogo } from '../../components/BrandLogo.js';
-import { createIcon } from '../../components/Icon.js';
+import { icons } from '../../utils/icons.js';
 
 export function createAdminLoginPage() {
-  if (isAuthenticatedAdmin()) {
-    setTimeout(() => router.navigate('/admin'), 0);
-  }
+  const container = createElement('div', { className: 'auth-page-container' });
 
-  const container = createElement('div', { className: 'admin-login-page page-container' });
+  const brandHeader = createBrandLogo({
+    variant: 'primary',
+    size: 'md',
+    showSubtitle: true,
+    className: 'auth-brand-logo'
+  });
 
-  const loginCard = createElement('div', {
-    className: 'admin-auth-card card',
+  const card = createElement('div', {
+    className: 'auth-card card',
     children: [
       createElement('div', {
-        className: 'auth-header-block',
-        style: { textAlign: 'center', marginBottom: '1.75rem' },
+        className: 'auth-header',
         children: [
-          createElement('div', {
-            style: { display: 'flex', justifyContent: 'center', marginBottom: '1.25rem' },
-            children: [
-              createBrandLogo({ variant: 'primary', size: 'lg' })
-            ]
-          }),
-          createElement('div', {
-            className: 'admin-badge-row',
-            style: { display: 'flex', gap: '0.5rem', justifyContent: 'center', marginBottom: '0.75rem' },
-            children: [
-              createElement('span', { className: 'badge badge-primary', text: 'SECURITY ADMINISTRATION' }),
-              createElement('span', { className: 'badge badge-neutral', text: 'RESEARCH PORTAL' })
-            ]
-          }),
-          createElement('h1', { className: 'auth-title', text: 'Admin Workstation', style: { margin: '0 0 0.5rem' } }),
+          brandHeader,
+          createElement('h1', { className: 'auth-title', text: 'Login Guru & Peneliti' }),
           createElement('p', {
             className: 'auth-subtitle',
-            style: { color: 'var(--text-muted)', fontSize: '0.9rem', maxWidth: '380px', margin: '0 auto' },
-            text: 'Masuk untuk mengelola instrumen penelitian, bank soal LAPS, analitik siswa, dan dataset telemetri.'
+            text: 'Masuk untuk mengelola data siswa Kelas X serta memantau capaian belajar.'
           })
         ]
       }),
 
       createElement('form', {
-        className: 'admin-auth-form',
+        className: 'auth-form',
         events: {
-          submit: (e) => {
+          submit: async (e) => {
             e.preventDefault();
-            const emailInput = container.querySelector('#admin-email');
+            const userInput = container.querySelector('#admin-username');
             const passInput = container.querySelector('#admin-password');
-            const errorMsg = container.querySelector('#admin-auth-error');
+            const errorBox = container.querySelector('#admin-error');
+            const submitBtn = container.querySelector('#admin-submit-btn');
 
-            const res = loginAdmin(emailInput.value, passInput.value);
-            if (res.success) {
-              router.navigate('/admin');
-            } else {
-              if (errorMsg) {
-                errorMsg.style.display = 'block';
-                errorMsg.textContent = res.error;
+            if (!userInput.value || !passInput.value) {
+              showError('Username dan password wajib diisi.');
+              return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Memverifikasi...';
+            errorBox.style.display = 'none';
+
+            try {
+              const res = await api.loginAdmin(userInput.value, passInput.value);
+              if (res.success && res.user) {
+                sessionState.user = res.user;
+                sessionState.authenticated = true;
+                router.navigate('/admin');
+              } else {
+                showError(res.error || 'Username atau password salah.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Masuk ke Panel Admin';
               }
+            } catch (err) {
+              showError('Gagal terhubung ke server.');
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Masuk ke Panel Admin';
             }
           }
         },
         children: [
           createElement('div', {
-            id: 'admin-auth-error',
+            id: 'admin-error',
             className: 'alert alert-danger',
-            style: { display: 'none', marginBottom: '1.25rem', fontSize: '0.85rem' }
+            style: { display: 'none', marginBottom: '1.25rem' }
           }),
 
           createElement('div', {
@@ -80,17 +84,18 @@ export function createAdminLoginPage() {
             children: [
               createElement('label', {
                 className: 'form-label',
-                attributes: { for: 'admin-email' },
-                text: 'Email Administrator'
+                attributes: { for: 'admin-username' },
+                text: 'Username'
               }),
               createElement('input', {
-                id: 'admin-email',
+                id: 'admin-username',
                 className: 'form-input',
                 attributes: {
-                  type: 'email',
+                  type: 'text',
                   required: 'true',
-                  value: 'admin@idslab.local',
-                  placeholder: 'admin@idslab.local'
+                  value: '',
+                  placeholder: 'Masukkan username admin...',
+                  autocomplete: 'username'
                 }
               })
             ]
@@ -102,51 +107,77 @@ export function createAdminLoginPage() {
               createElement('label', {
                 className: 'form-label',
                 attributes: { for: 'admin-password' },
-                text: 'Kata Sandi Administrator'
+                text: 'Password'
               }),
-              createElement('input', {
-                id: 'admin-password',
-                className: 'form-input',
-                attributes: {
-                  type: 'password',
-                  required: 'true',
-                  value: 'AdminSecurity2026!',
-                  placeholder: '••••••••••••••••'
-                }
+              (() => {
+                const passWrap = createElement('div', { className: 'password-input-group' });
+                const passInput = createElement('input', {
+                  id: 'admin-password',
+                  className: 'form-input',
+                  attributes: {
+                    type: 'password',
+                    required: 'true',
+                    value: '',
+                    placeholder: 'Masukkan kata sandi...',
+                    autocomplete: 'current-password'
+                  }
+                });
+
+                let isVisible = false;
+                const toggleBtn = createElement('button', {
+                  className: 'btn-toggle-password',
+                  attributes: {
+                    type: 'button',
+                    'aria-label': 'Lihat Password',
+                    title: 'Lihat Password'
+                  },
+                  html: icons.eye,
+                  events: {
+                    click: () => {
+                      isVisible = !isVisible;
+                      passInput.type = isVisible ? 'text' : 'password';
+                      toggleBtn.innerHTML = isVisible ? icons.eyeOff : icons.eye;
+                      toggleBtn.setAttribute('title', isVisible ? 'Sembunyikan Password' : 'Lihat Password');
+                      toggleBtn.setAttribute('aria-label', isVisible ? 'Sembunyikan Password' : 'Lihat Password');
+                    }
+                  }
+                });
+
+                passWrap.appendChild(passInput);
+                passWrap.appendChild(toggleBtn);
+                return passWrap;
+              })()
+            ]
+          }),
+
+          createElement('div', {
+            className: 'auth-info-note',
+            children: [
+              createElement('p', {
+                text: 'Akses panel administrator untuk guru pengampu & peneliti instrumen pembelajaran.'
               })
             ]
           }),
 
-          createElement('div', {
-            className: 'auth-meta-hint',
-            children: [
-              createElement('span', { className: 'text-caption', text: 'Kredensial Default Demo: admin@idslab.local / AdminSecurity2026!' })
-            ]
+          createElement('button', {
+            id: 'admin-submit-btn',
+            className: 'btn btn-primary btn-block btn-lg btn-flat-no-shadow',
+            attributes: { type: 'submit' },
+            text: 'Masuk ke Panel Admin'
           }),
 
           createElement('div', {
-            className: 'auth-actions-row',
-            style: { marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' },
+            className: 'auth-footer-link',
             children: [
-              createElement('button', {
-                className: 'btn btn-primary btn-block btn-lg',
-                attributes: { type: 'submit' },
-                style: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' },
-                children: [
-                  createElement('span', { text: 'Otentikasi & Masuk Konsol' }),
-                  createIcon({ name: 'arrowRight', size: 16 })
-                ]
-              }),
-              createElement('button', {
-                className: 'btn btn-ghost btn-block btn-sm',
-                attributes: { type: 'button' },
-                style: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' },
-                children: [
-                  createIcon({ name: 'arrowLeft', size: 14 }),
-                  createElement('span', { text: 'Kembali ke Halaman Siswa' })
-                ],
+              createElement('a', {
+                href: '/',
+                className: 'auth-nav-link text-caption',
+                text: 'Kembali ke Halaman Siswa',
                 events: {
-                  click: () => router.navigate('/dashboard')
+                  click: (e) => {
+                    e.preventDefault();
+                    router.navigate('/');
+                  }
                 }
               })
             ]
@@ -156,7 +187,16 @@ export function createAdminLoginPage() {
     ]
   });
 
-  container.appendChild(loginCard);
+  container.appendChild(card);
+
+  function showError(msg) {
+    const errorBox = container.querySelector('#admin-error');
+    if (errorBox) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+    }
+  }
+
   return container;
 }
 
