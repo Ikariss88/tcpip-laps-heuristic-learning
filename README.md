@@ -1,296 +1,180 @@
-<div align="center">
+# TCP/IP Learning Lab
 
-<!-- Animated Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=IDS%20Learning%20Lab&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=Interactive%20Cybersecurity%20Learning%20Platform&descAlignY=60&descSize=18&animation=fadeIn" width="100%"/>
+**Web Pembelajaran Interaktif Berbasis Model *LAPS-Heuristik* dengan Tantangan *CTF Wireshark Network Forensics* pada Materi TCP/IP**
 
-<!-- Typing Animation -->
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3500&pause=1000&color=A78BFA&center=true&vCenter=true&repeat=true&width=700&height=45&lines=Detect.+Analyze.+Defend.;30+CTF+Flags+Waiting+to+be+Captured...;Think+Like+a+SOC+Analyst+from+Day+One.;Blue+Team+starts+here." alt="Typing SVG" />
+[![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
+[![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
+[![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com)
+[![Target](https://img.shields.io/badge/Target-SMK%20Kelas%20X%20TJKT-1F4E79?style=flat-square)](https://github.com/Ikariss88/tcpip-laps-heuristic-learning)
+[![License](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
 
-<br/>
-
-<!-- Badges Row 1 -->
-[![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
-[![JavaScript](https://img.shields.io/badge/Vanilla_JS-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-ff6b6b?style=for-the-badge&logo=github)](https://github.com/prasbara/INTERACTIVE-CYBERSECURITY-LEARNING/pulls)
-
-<!-- Badges Row 2 -->
-[![MITRE ATT&CK](https://img.shields.io/badge/MITRE_ATT%26CK-v19.2-e11d48?style=for-the-badge)](https://attack.mitre.org)
-[![NIST](https://img.shields.io/badge/NIST_SP_800--61-Rev.3-003087?style=for-the-badge)](https://csrc.nist.gov/publications/detail/sp/800-61/rev-3/final)
-[![Zero Backend](https://img.shields.io/badge/Backend-Zero_Required-10b981?style=for-the-badge&logo=databricks&logoColor=white)]()
-[![SMK TJKT](https://img.shields.io/badge/Target-SMK_TJKT_Kelas_XI-f59e0b?style=for-the-badge&logo=academia&logoColor=white)]()
-
-<br/>
-
-> *"You're not just a student. You're a SOC Analyst on day one."* 🕵️
-
-</div>
+Media pembelajaran berbasis web ini dikembangkan untuk melatih kemampuan berpikir kritis peserta didik kelas X SMK Program Keahlian Teknik Jaringan Komputer dan Telekomunikasi (TJKT) pada **materi TCP/IP**, dilengkapi pengalamatan IPv4 dan praktik analisis paket jaringan menggunakan simulator *Wireshark* berbasis peramban.
 
 ---
 
-<div align="center">
+## Ringkasan Penelitian
 
-## 🎮 What awaits you inside...
-
-</div>
-
-```
-╔══════════════════════════════════════════════════════════════════╗
-║                                                                  ║
-║   👤  You just got hired as a Junior SOC Analyst.                ║
-║                                                                  ║
-║   📟  Your SIEM is lighting up.                                  ║
-║                                                                  ║
-║   🚨  192.168.1.105 → 10.0.0.1:4444  [ALERT: Reverse Shell?]   ║
-║                                                                  ║
-║   ❓  Is it real?  False positive?  Or something worse?          ║
-║                                                                  ║
-║   🎯  YOUR CALL.                                                 ║
-║                                                                  ║
-╚══════════════════════════════════════════════════════════════════╝
-```
-
-<div align="center">
-
-**Welcome to IDS Learning Lab — where cybersecurity stops being theory**
-**and starts being a 🔥 real investigation.**
-
-</div>
+- **Peneliti**: Tengku Zulfikar Rohman (NIM 2312281)
+- **Program Studi**: Pendidikan Ilmu Komputer, FPMIPA, Universitas Pendidikan Indonesia
+- **Mata Pelajaran**: Dasar-Dasar Teknik Jaringan Komputer dan Telekomunikasi (Fase E, Elemen Media dan Jaringan Telekomunikasi)
+- **Model Pembelajaran**: *Logan Avenue Problem Solving* (*LAPS-Heuristik*) empat tahap (Memahami Masalah, Merencanakan Pemecahan, Melaksanakan Rencana, Memeriksa Kembali)
+- **Indikator Berpikir Kritis**: Enam indikator Facione (2015), meliputi *Interpretation*, *Analysis*, *Evaluation*, *Inference*, *Explanation*, dan *Self-Regulation*
 
 ---
 
-## 🗺️ The Learning Journey
+## Fitur Utama
 
-<div align="center">
+### 1. Portal Peserta Didik
+- **Masuk Tanpa Kata Sandi (`/`)**: Peserta didik cukup memasukkan nama lengkap (minimal tiga huruf alfabet) untuk membuat atau melanjutkan sesi belajar di basis data MySQL.
+- **Panduan Pemula (`/onboarding` dan Modal)**: Tur empat langkah yang mengenalkan alur modul, empat *widget* simulasi, empat tahap *LAPS-Heuristik*, dan tiga panel simulator *Wireshark*.
+- **Beranda Belajar Terarah (`/dashboard`)**: Menampilkan bilah progres persentase tunggal dari 15 item capaian beserta pembukaan modul berurutan (*sequential unlocking*).
+- **Tiga Modul Pembelajaran dan Dua Latihan Praktik**:
+  - **Modul 1 (`/modul/modul-1`)**: Prinsip Dasar TCP/IP (arsitektur empat lapisan TCP/IP dan OSI, enkapsulasi dan dekapsulasi PDU, *TCP Three-Way Handshake*), dilengkapi **Simulator Satu *Frame* Enkapsulasi dan Dekapsulasi (Langkah 1 sampai 9)**, **Simulator *TCP Three-Way Handshake***, dan **Latihan Praktik 1 (`/misi/modul-1`)**.
+  - **Modul 2 (`/modul/modul-2`)**: *Internet Protocol* / IPv4 (struktur *header* IPv4, konversi biner ke desimal 32-bit, klasifikasi *Classful*, rumus kapasitas *host* `2^n - 2`, IP Privat RFC 1918, dan NAT), dilengkapi **Visualizer Empat Oktet Biner 32-Bit**, **Kalkulator *Usable Host* `2^n - 2`**, dan **Latihan Praktik 2 (`/misi/modul-2`)**.
+  - **Modul 3 (`/modul/modul-3`)**: Pengenalan *Wireshark* (*Network Forensics*, tiga panel antarmuka, *Display Filter*, dan *Follow TCP Stream*).
+- **Tantangan Akhir CTF *Wireshark* (`/misi/ctf-wireshark`)**: Investigasi berkas rekaman paket `FollowTheLeader.pcap` melalui Simulator *Wireshark* tiga panel (*Packet List*, *Packet Details*, *Packet Bytes*) lengkap dengan *Display Filter*, *Follow TCP Stream*, tautan konsep modul, kolom penalaran (*reasoning log* minimal 20 kata), dan validasi *flag*.
+- **Pengawasan Integritas (*Anti-Cheating*) dan Responsivitas**: Pengacakan deterministik opsi jawaban per akun, pemblokiran salin/tempel dan klik kanan pada kuis maupun kolom penalaran, pendeteksian ketikan berulang, pencatatan perpindahan tab ke tabel `cheat_events`, kunci satu tab aktif (*Single-Tab Session Lock*), serta tata letak responsif untuk desktop dan ponsel pintar dalam Mode Terang maupun Mode Gelap.
 
-```
-  START
-    │
-    ▼
-┌─────────────────────────────────────────────────────┐
-│  📋  PRE-TEST  ·  "How much do you really know?"    │
-└──────────────────────────┬──────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────┐
-│  🔍  MEETING 01 — UNDERSTAND                        │
-│  Read raw Suricata EVE-JSON. Find the anomaly.      │
-│  Heuristik: "What is the actual problem?"           │
-└──────────────────────────┬──────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────┐
-│  📐  MEETING 02 — PLAN                              │
-│  NIDS vs HIDS · Signature vs Anomaly · Pick one.    │
-│  Heuristik: "Is there a better approach?"           │
-└──────────────────────────┬──────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────┐
-│  ⚙️   MEETING 03 — EXECUTE                          │
-│  Triage 7 SOC alerts. True Positive? False Alarm?   │
-│  Heuristik: "How do we actually do this?"           │
-└──────────────────────────┬──────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────┐
-│  🔄  MEETING 04 — REVIEW                            │
-│  Blue Team CTF · Flag Hunting · Self-Reflection     │
-│  Heuristik: "Was our solution correct?"             │
-└──────────────────────────┬──────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────┐
-│  📊  POST-TEST  ·  "Prove your critical thinking."  │
-└─────────────────────────────────────────────────────┘
-                           │
-                           ▼
-                      🏆  ANALYST RANK UP
-```
-
-</div>
+### 2. Portal Guru dan Peneliti (`/admin/login`)
+- **Ringkasan Kelas (`/admin`)**: Empat kartu metrik ketuntasan kelas (total akun, ketuntasan tiga modul, praktik LAPS, dan tantangan CTF).
+- **Progres Belajar Siswa (`/admin/progres`)**: Pemantauan posisi belajar aktual tiap peserta didik per modul beserta fitur pencarian nama.
+- **Log Percobaan LAPS dan CTF (`/admin/log-laps`)**: Rekap jumlah percobaan salah per tahap (`T1` sampai `T4`) beserta modal *Jejak Berpikir* yang memuat bukti teknis dan teks penalaran lengkap peserta didik.
+- **Papan Peringkat Kelas (`/admin/peringkat`)**: Klasemen XP dinamis dan total durasi aktif kelas X TJKT 2 (dengan filter Keseluruhan, Modul, Praktik, dan CTF) beserta modal *Rincian Skor* dan penanda indikasi terburu-buru.
+- **Log Pengawasan Integritas (`/admin/riset`)**: Riwayat perpindahan tab, klik kanan, dan pemblokiran tempel per peserta didik dilengkapi tombol unduh log CSV.
+- **Kelola Akun dan Unduh Data (`/admin/siswa`)**: Ekspor rekap dataset penelitian ke format Excel (`.xlsx`) dan CSV (`.csv`), serta pengelolaan *Reset Progres* dan *Hapus Akun*.
 
 ---
 
-## 🚩 CTF Challenge Board — 30 Flags. Are You Ready?
+## Teknologi yang Digunakan
 
-<div align="center">
+| Lapisan | Teknologi |
+| :--- | :--- |
+| **Frontend** | Vite 6, Vanilla JavaScript (ES Modules), CSS3 Responsif (Mode Terang & Mode Gelap) |
+| **Backend** | Node.js, Express 4, `express-session`, `bcrypt`, `cors`, `dotenv` |
+| **Basis Data** | MySQL / MariaDB (`mysql2/promise`) |
+| **Pengujian** | Node Test Runner (`node --test`), skrip audit sintaks (`scripts/auditSyntax.js`) |
 
-| # | Category | Flags | Difficulty | Vibes |
-|:---:|:---|:---:|:---:|:---|
-| 01 | 🌐 **Network Forensics** | 5 | ⭐⭐☆☆☆ | Packet captures, C2 beacons, port scans |
-| 02 | 🔐 **Authentication Attacks** | 5 | ⭐⭐⭐☆☆ | Brute-force, credential stuffing, lateral movement |
-| 03 | 💻 **Endpoint Detection** | 5 | ⭐⭐⭐☆☆ | Process injection, persistence, priv-esc |
-| 04 | 🌍 **Web Attack Analysis** | 5 | ⭐⭐⭐⭐☆ | SQLi, XSS, SSRF, IDOR in access logs |
-| 05 | ☁️ **Cloud & Container** | 5 | ⭐⭐⭐⭐☆ | AWS CloudTrail, Docker escape, K8s anomalies |
-| 06 | 🔴 **Advanced Red Team** | 5 | ⭐⭐⭐⭐⭐ | APT simulation, living-off-the-land, chained attacks |
+---
 
-</div>
+## Struktur Proyek
 
-```
-Flag format:  IDS{y0u_f0und_1t_gr3at_j0b}
-              └──┘
-               │
-               └─► Earn it. Don't Google it. 🫡
+```text
+.
+├── database/
+│   ├── schema.sql              # Skema tabel MySQL (users, progress, LAPS logs, CTF, cheat_events)
+│   └── seed.sql                # Data awal SQL opsional
+├── public/
+│   └── assets/                 # Diagram protokol, ilustrasi modul, dan berkas FollowTheLeader.pcap
+├── server/
+│   ├── config/database.js      # Pool koneksi MySQL
+│   ├── middleware/auth.js      # Middleware otorisasi peran (siswa, audit, admin)
+│   ├── routes/                 # Rute API: auth.js, student.js, admin.js
+│   ├── utils/scoringEngine.js  # Perhitungan XP dinamis dan durasi sesi
+│   ├── index.js                # Entry point server Express + penyajian static dist/
+│   └── seed.js                 # Seeder akun admin dan daftar 3 modul
+├── src/
+│   ├── api/client.js           # Klien HTTP API frontend
+│   ├── app/                    # Shell aplikasi, router SPA, dan state
+│   ├── components/
+│   │   ├── interactive/        # 4 widget simulasi (Encapsulation, Handshake, IPv4, HostCalculator)
+│   │   └── ...                 # Navbar siswa, sidebar admin, toast, modal XP
+│   ├── data/                   # Konten Modul 1-3 dan skenario kasus
+│   ├── pages/                  # Halaman Portal Siswa dan Portal Admin (pages/admin/)
+│   ├── styles/                 # Stylesheet komponen dan aturan responsif
+│   └── utils/                  # Anti-cheating, pelacak durasi aktif, analitik riset
+├── tests/                      # Unit test otomatis (36 kasus uji)
+├── .env.example                # Contoh konfigurasi variabel lingkungan
+├── package.json
+└── vite.config.js
 ```
 
 ---
 
-## ⚡ Features at a Glance
+## Cara Menjalankan di Komputer Lokal
 
-<div align="center">
+### Prasyarat
+- Node.js versi 18 atau lebih baru
+- MySQL / MariaDB (misalnya melalui XAMPP atau MySQL Server)
 
-| 🔬 Learning Engine | 🎯 Assessment | 📊 Analytics |
-|:---|:---|:---|
-| Interactive Log Viewer | 10-item Pre-Test | Passive time tracking |
-| Hypothesis Builder | 12-item Post-Test | Full event telemetry |
-| 3-Tier Hint System | Critical Thinking Index | JSON + CSV Export |
-| SOC Triage Simulator | Per-dimension scoring | Admin Research Panel |
-| Misconception Alerts | Self-regulation reflection | Progress tracker |
-| LAPS-Heuristik Scaffolding | Badge & XP system | Leaderboard |
+### Langkah Instalasi
 
-</div>
+1. **Kloning repositori dan pasang dependensi**
+   ```bash
+   git clone https://github.com/Ikariss88/tcpip-laps-heuristic-learning.git
+   cd tcpip-laps-heuristic-learning
+   npm install
+   ```
 
----
+2. **Siapkan variabel lingkungan**
+   Salin berkas `.env.example` menjadi `.env`, lalu sesuaikan kredensial MySQL lokal Anda:
+   ```env
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=
+   DB_NAME=ids_learning_lab
 
-## 🏗️ Architecture — The Stack Under the Hood
+   SERVER_PORT=3001
+   CLIENT_URL=http://localhost:3000
+   SESSION_SECRET=ganti-dengan-string-acak-yang-kuat
+   ```
 
-```
-ids-learning-lab/
-│
-├── 🎨 src/styles/          → Design token system (CSS Variables)
-│   └── variables.css       → Single source of truth for all tokens
-│
-├── 🧩 src/components/      → 20+ reusable UI components
-│   ├── Header.js           → Navigation shell
-│   ├── LogViewer.js        → Raw log display engine
-│   ├── TriageCard.js       → SOC decision interface
-│   └── ...
-│
-├── 📄 src/pages/           → 18 pages (including full Admin suite)
-│
-├── 🧠 src/modules/         → Isolated business logic
-│   ├── ctf/                → CTF engine + flag validator
-│   ├── quiz/               → Question engine + scoring
-│   ├── triage/             → Alert triage engine
-│   ├── analytics/          → Event logger + progress tracker
-│   └── assessment/         → Pre/Post test engine
-│
-├── 📦 src/data/            → All content lives here
-│   ├── ctf/challenges/     → 30 CTF challenges (6 files × 5 flags)
-│   ├── questions.js        → 50+ question bank
-│   └── materials.js        → Meeting content & explanations
-│
-└── 🧪 tests/               → 36+ automated unit tests (zero deps)
-```
+3. **Inisialisasi basis data MySQL**
+   - Buat basis data bernama `ids_learning_lab` (atau sesuai `DB_NAME` pada `.env`).
+   - Impor berkas `database/schema.sql` ke basis data tersebut.
+   - Jalankan *seeder* untuk membuat akun admin dan mendaftarkan 3 modul:
+     ```bash
+     npm run seed
+     ```
 
-**Principles:** `Zero UI framework` · `Zero backend` · `100% Local-First` · `LocalStorage persistence`
+4. **Jalankan aplikasi**
+   - Mode pengembangan (Vite pada port `3000` + API Express pada port `3001`):
+     ```bash
+     npm run dev
+     ```
+   - Mode produksi tunggal (menyajikan hasil `dist/` langsung dari Express):
+     ```bash
+     npm run build
+     npm start
+     ```
 
 ---
 
-## 🚀 Get Started in 60 Seconds
+## Panduan *Deploy* Daring (Railway + MySQL)
+
+Server Express pada `server/index.js` sudah dikonfigurasi dengan `app.set('trust proxy', 1)`, penyajian berkas statis `dist/`, dan *fallback* rute SPA sehingga aplikasi dapat dijalankan dalam satu layanan domain tunggal:
+
+1. Buat proyek baru di [Railway](https://railway.com) dari repositori `Ikariss88/tcpip-laps-heuristic-learning`, lalu tambahkan layanan **MySQL** pada proyek yang sama.
+2. Atur **Build Command** menjadi `npm run build` dan **Start Command** menjadi `npm start`.
+3. Tambahkan variabel lingkungan pada layanan web:
+   - `NODE_ENV=production`
+   - `SESSION_SECRET=<string-acak-panjang>`
+   - `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` (tautkan ke variabel koneksi layanan MySQL Railway).
+4. Impor `database/schema.sql` ke MySQL Railway dan jalankan `npm run seed` satu kali.
+5. Aktifkan domain publik (*Generate Domain*) agar media dapat langsung diakses secara *plug and play*.
+
+---
+
+## Akun Uji Coba
+
+| Peran | Alamat Akses | Kredensial / Keterangan |
+| :--- | :--- | :--- |
+| **Peserta Didik (Normal)** | `/` | Masukkan nama lengkap bebas (minimal 3 huruf, tanpa kata sandi) |
+| **Validator / Mode Audit** | `/` | Masukkan nama **`Tzuii`** (seluruh modul dan CTF terbuka tanpa batas *anti-cheating*) |
+| **Guru / Administrator** | `/admin/login` | Nama pengguna: **`admin`** \| Kata sandi: **`Admin2026!`** |
+
+---
+
+## Pengujian dan Validasi Kode
 
 ```bash
-# 1. Clone
-git clone https://github.com/prasbara/INTERACTIVE-CYBERSECURITY-LEARNING.git
-
-# 2. Install
-cd INTERACTIVE-CYBERSECURITY-LEARNING
-npm install
-
-# 3. Launch
-npm run dev
-```
-
-```
-  Open http://localhost:3000
-       │
-       ├── You'll see a landing page
-       ├── Create your SOC analyst identity
-       ├── Take the pre-test (don't panic)
-       └── Start Meeting 01 — good luck. 🎯
-```
-
-### Other commands
-
-```bash
-npm test          # Run 36+ unit tests
-npm run build     # Build for production → /dist
-npm run lint      # Audit code syntax
-npm run preview   # Preview production build
+npm run build   # Kompilasi bundel produksi Vite ke folder dist/
+npm run lint    # Audit sintaks seluruh berkas JavaScript
+npm test        # Menjalankan 36 unit test otomatis
 ```
 
 ---
 
-## 📖 Documentation
+## Lisensi
 
-| 📄 Doc | 🗒️ What's inside |
-|:---|:---|
-| [`docs/architecture.md`](docs/architecture.md) | Layer diagram, module responsibilities |
-| [`docs/pedagogical-mapping.md`](docs/pedagogical-mapping.md) | LAPS–Heuristik ↔ Critical Thinking crosswalk |
-| [`docs/content-map.md`](docs/content-map.md) | Curriculum map, question bank index |
-| [`docs/ctf-authoring-guide.md`](docs/ctf-authoring-guide.md) | How to write new CTF challenges |
-| [`docs/research-data.md`](docs/research-data.md) | Telemetry schema, export format, analysis guide |
-| [`docs/deployment.md`](docs/deployment.md) | Deploy to Netlify, Vercel, GitHub Pages |
-
----
-
-## 🔒 Ethical Use
-
-> All scenarios, logs, and CTF evidence are **100% synthetic**.
-
-```diff
-+ ✅ Learn to detect, analyze, and respond to threats
-+ ✅ Practice in the simulated SOC environment
-+ ✅ Build your critical thinking & investigation skills
-- ❌ Do NOT attack real systems, networks, or services
-- ❌ Do NOT target schools, government, or live infrastructure
-```
-
-*With great detection power comes great responsibility.* 🦸
-
----
-
-## 🤝 Contributing
-
-Found a bug? Have a new CTF idea? Want to add content?
-
-```
-Fork → Branch → Code → PR
-  └── naming: feat/ctf-new-challenge-set
-              fix/quiz-scoring-edge-case
-              docs/update-deployment-guide
-```
-
-Especially welcome:
-- 🆕 New CTF challenge sets (`src/data/ctf/challenges/`)
-- 🐛 Bug fixes and edge case handling
-- ♿ Accessibility improvements
-- 🌐 Bahasa Indonesia ↔ English translations
-
----
-
-## 📜 License & Context
-
-MIT License · [Read it here](LICENSE)
-
-Developed as **undergraduate thesis research** — S1 Pendidikan Ilmu Komputer
-
-> *"The best cybersecurity education doesn't teach you about attacks.*
-> *It teaches you how to think."* 🧠
-
----
-
-<div align="center">
-
-<!-- Animated Footer -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:24243e,50:302b63,100:0f0c29&height=120&section=footer&animation=fadeIn" width="100%"/>
-
-**Built with curiosity 🔍 · Tested with rigor 🧪 · Shipped with care 🚀**
-
-⭐ **Star this repo** if it made you think differently about cybersecurity.
-
-[![GitHub stars](https://img.shields.io/github/stars/prasbara/INTERACTIVE-CYBERSECURITY-LEARNING?style=social)](https://github.com/prasbara/INTERACTIVE-CYBERSECURITY-LEARNING/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/prasbara/INTERACTIVE-CYBERSECURITY-LEARNING?style=social)](https://github.com/prasbara/INTERACTIVE-CYBERSECURITY-LEARNING/network/members)
-
-</div>
+Proyek ini menggunakan lisensi [MIT](LICENSE).
