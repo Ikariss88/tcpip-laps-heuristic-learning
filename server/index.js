@@ -18,6 +18,7 @@ import studentRoutes, {
 } from './routes/student.js';
 import adminRoutes from './routes/admin.js';
 import { requireRole } from './middleware/auth.js';
+import { initializeDatabaseAndSeed } from './utils/dbInit.js';
 
 dotenv.config();
 
@@ -95,13 +96,14 @@ app.get('*', (req, res, next) => {
   return res.status(404).json({ error: 'Build frontend (dist/index.html) belum tersedia. Jalankan npm run build.' });
 });
 
-// Start server & run initial backfill reconciliation safely
-recalculateAndBackfillAllStudents()
+// Start server & run automatic schema/seed bootstrap + XP backfill safely
+initializeDatabaseAndSeed()
+  .then(() => recalculateAndBackfillAllStudents())
   .then((list) => {
-    console.log(`[IDS Learning Lab] Rekalkulasi & sinkronisasi skor XP dinamis selesai untuk ${list.length} siswa.`);
+    console.log(`[TCP/IP Learning Lab] Rekalkulasi & sinkronisasi skor XP dinamis selesai untuk ${list.length} siswa.`);
   })
   .catch((err) => {
-    console.error('[IDS Learning Lab] Peringatan rekalkulasi awal:', err?.message || err);
+    console.error('[TCP/IP Learning Lab] Peringatan inisialisasi database:', err?.message || err);
   });
 
 app.listen(PORT, () => {
